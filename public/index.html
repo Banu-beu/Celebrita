@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="az">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Celebrita — Özəl günlər üçün özəl məkanlar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root{--navy:#1f3f8f;--navy2:#2c5fc4;--gold:#c8312f;--cream:#f8f5ee;--line:#e8e2d7;--ink:#243447;--muted:#748090;--white:#fff;--green:#287c66;--red:#b05a55}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,select,textarea{font-family:"DM Sans",sans-serif}button{cursor:pointer}a{text-decoration:none;color:inherit}img{display:block;max-width:100%}h1,h2,h3{font-family:"Playfair Display",serif;line-height:1.18}h1{font-size:clamp(38px,5vw,68px);margin:0 0 18px}h2{font-size:clamp(28px,3vw,40px);margin:0 0 12px}h3{font-size:23px;margin:0 0 10px}p{line-height:1.6}.shell{max-width:1240px;margin:auto;padding:0 28px}.topbar{background:var(--navy);color:white}.topinner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-family:"Playfair Display",serif;font-size:31px;font-weight:700;letter-spacing:-1.5px;color:#f8f1e4}.brand span{font-size:11px;vertical-align:top;margin-left:3px;color:#ffb3ae}.nav{display:flex;align-items:center;gap:25px}.nav button{border:0;background:none;color:#e4e9ed;font-size:13px;padding:10px 0}.nav button.active,.nav button:hover{color:#ffb3ae}.nav .profile-nav{border:1px solid #718198;border-radius:30px;padding:10px 15px}.mobile-menu{display:none;background:none;border:0;color:white}.hero{position:relative;min-height:560px;background:linear-gradient(90deg,rgba(31,63,143,.93),rgba(31,63,143,.7) 48%,rgba(31,63,143,.15)),url("https://images.pexels.com/photos/17023014/pexels-photo-17023014.jpeg") center/cover;color:white;display:flex;align-items:center}.hero-content{padding-top:65px;padding-bottom:110px}.eyebrow{text-transform:uppercase;letter-spacing:3px;color:var(--gold);font-size:11px;font-weight:700;margin-bottom:18px}.hero .eyebrow{color:#ffb3ae}.hero p{max-width:510px;color:#e2e6e8;font-size:17px}.hero-actions{display:flex;gap:12px;margin-top:26px}.btn{border:1px solid transparent;border-radius:9px;padding:13px 20px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px}.btn svg{width:17px;height:17px}.btn-primary{background:var(--gold);color:white}.btn-primary:hover{background:#a8231f}.btn-dark{background:var(--navy);color:white}.btn-outline{background:transparent;border-color:#d4c6ae;color:var(--navy)}.btn-light{background:white;color:var(--navy)}.btn-ghost{background:#f2efe8;color:var(--navy)}.btn:focus-visible,.nav button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.thumb:focus-visible{outline:3px solid #c8312f;outline-offset:2px}.search-wrap{position:relative;margin-top:-58px;z-index:2}.search-panel,.panel,.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 35px rgba(22,39,57,.06)}.search-panel{padding:22px}.search-grid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:13px}.search-grid.second{grid-template-columns:repeat(4,1fr) auto;margin-top:12px}.field label{display:block;font-size:11px;font-weight:700;color:#647182;margin-bottom:7px;text-transform:uppercase;letter-spacing:.6px}.field input,.field select,.field textarea{width:100%;border:1px solid #dededb;background:white;border-radius:8px;padding:11px 12px;color:var(--ink);font-size:14px;min-height:43px}.field textarea{min-height:98px;resize:vertical}.field input[type=color]{padding:4px;height:44px}.section{padding:78px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.section-head p{color:var(--muted);margin:0}.venue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.venue-card{overflow:hidden}.venue-card img{width:100%;height:215px;object-fit:cover}.card-body{padding:20px}.card-top,.meta-row,.split-line{display:flex;align-items:center;justify-content:space-between;gap:10px}.rating{color:#c8312f;font-size:13px;font-weight:700}.muted{color:var(--muted)}.small{font-size:12px}.meta-row{color:#667486;font-size:13px;margin:15px 0;border-top:1px solid var(--line);padding-top:14px}.price{font-size:19px;font-weight:700;color:var(--navy)}.price small{font-size:12px;font-weight:400;color:var(--muted)}.tag{display:inline-flex;border-radius:30px;background:#f9e8e4;color:#a8231f;font-size:11px;font-weight:700;padding:7px 10px}.venue-card .btn{width:100%;margin-top:15px}.steps-strip{background:#eae3d5;padding:38px 0}.strip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.strip-item{display:flex;gap:15px;align-items:flex-start}.strip-icon{width:45px;height:45px;border-radius:12px;background:white;display:grid;place-items:center;color:var(--gold);flex:none}.strip-icon svg{width:20px}.strip-item strong{display:block;margin-bottom:4px}.view{display:none}.view.active{display:block}.page-pad{padding:48px 0 80px}.page-title{margin-bottom:30px}.detail-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,1fr);gap:26px}.gallery-main{width:100%;height:385px;object-fit:cover;border-radius:15px}.thumbs{display:flex;gap:9px;margin-top:9px;flex-wrap:wrap}.thumb{border:2px solid transparent;padding:0;background:none;border-radius:9px;overflow:hidden}.thumb.selected{border-color:var(--gold)}.thumb img{width:94px;height:67px;object-fit:cover}.panel{padding:24px}.detail-side{align-self:start;position:sticky;top:20px}.package-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:24px 0}.package-card{border:1px solid var(--line);border-radius:12px;padding:18px;background:white}.package-card strong{color:var(--navy)}.package-card ul{padding-left:18px;color:#607082;font-size:13px;line-height:1.8}.wizard{max-width:850px;margin:auto}.stepper{display:flex;gap:6px;margin:22px 0 30px}.step-dot{flex:1;height:5px;border-radius:5px;background:#e3ded5}.step-dot.done{background:var(--gold)}.wizard-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.option-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.option{border:1px solid var(--line);background:white;text-align:left;padding:16px;border-radius:11px;color:var(--ink)}.option.selected{border:2px solid var(--gold);background:#fcf8ef}.wizard-actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}.notice{border-radius:10px;background:#edf6f2;color:#24664f;padding:12px 15px;font-size:13px;margin:14px 0}.notice.error{background:#fbefed;color:#9d4845}.notice.info{background:#eff3f8;color:#355875}.hidden{display:none!important}.dashboard-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.list-item{padding:14px 0;border-bottom:1px solid var(--line)}.list-item:last-child{border-bottom:0}.invite-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}.form-stack{display:grid;gap:14px}.design-choices{display:flex;gap:8px;flex-wrap:wrap}.design-choices button{border:1px solid var(--line);background:white;border-radius:9px;padding:10px 14px}.design-choices button.selected{border:2px solid var(--gold)}.invite-preview{min-height:470px;border-radius:14px;padding:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--navy);border:8px double rgba(200,49,47,.55);background:#f7eee0}.invite-preview.modern{border:0;border-left:12px solid var(--gold);box-shadow:inset 0 0 0 1px #d7ba86}.invite-preview.floral{border-radius:50% 50% 12px 12px;border-style:solid}.invite-preview h2{font-size:42px}.invite-preview p{max-width:340px}.guest-page{max-width:650px;margin:auto}.rsvp-choices{display:flex;gap:10px;flex-wrap:wrap}.guest-name-row{display:flex;gap:8px;margin-bottom:8px}.guest-name-row input{flex:1}.guest-name-row button{border:0;border-radius:8px;background:#f7e9e7;color:var(--red);width:42px}.seat-layout{display:grid;grid-template-columns:minmax(0,1.6fr) 330px;gap:20px}.plan-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.plan-tools select{min-width:150px}.floor{background:#e9e6dd;border:1px solid #d6d1c6;border-radius:14px;padding:18px;min-height:540px}.floor.variant-2{background:#e8e5df}.floor.variant-3{background:#e5e9e6}.floor-top,.floor-bottom{display:flex;justify-content:space-around;gap:10px}.feature-box{background:#fff;border:1px solid #cfc7ba;padding:9px 20px;border-radius:7px;text-align:center;font-size:12px;font-weight:700;color:#65717d}.dance{margin:18px auto;width:48%;height:64px;border:2px dashed #c8312f;display:grid;place-items:center;color:#a8231f;font-size:12px;font-weight:700}.zones{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.zone{border:1px dashed #b7b9b5;border-radius:10px;padding:12px;background:rgba(255,255,255,.42)}.zone h3{font:700 13px "DM Sans",sans-serif;margin:0 0 9px;color:var(--navy)}.tables{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.table-btn{border:2px solid #a9c9b8;background:#e4f2e8;color:#255b43;border-radius:12px;min-height:82px;padding:7px;text-align:center;font-size:11px}.table-btn.partial{border-color:#e1b65c;background:#fff3d8;color:#78592c}.table-btn.full{border-color:#cf8d86;background:#f8e1dd;color:#8b4642}.table-btn.selected{outline:3px solid var(--navy)}.table-btn strong{display:block;font-size:12px}.guest-select{display:flex;align-items:center;gap:8px;padding:10px;border-bottom:1px solid var(--line);font-size:13px}.guest-select input{width:17px;height:17px}.footer{background:var(--navy);color:#ccd7e1;padding:42px 0}.footer .brand{display:block;margin-bottom:10px}.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:white;padding:14px 18px;border-radius:10px;box-shadow:0 10px 30px #0003;z-index:30;max-width:340px}.modal-backdrop{position:fixed;inset:0;background:#071a2bcc;display:grid;place-items:center;padding:20px;z-index:20}.modal{background:white;border-radius:16px;padding:28px;width:min(100%,450px)}.modal h2{font-size:27px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.statusline{font-size:12px;color:var(--muted);margin-top:8px}
+    @media(max-width:900px){.nav{display:none;position:absolute;top:78px;left:0;right:0;background:var(--navy);padding:16px 28px;z-index:10;flex-direction:column;align-items:stretch;gap:3px}.nav.open{display:flex}.mobile-menu{display:block}.search-grid,.search-grid.second{grid-template-columns:repeat(2,1fr)}.venue-grid{grid-template-columns:repeat(2,1fr)}.detail-layout,.seat-layout{grid-template-columns:1fr}.detail-side{position:static}}
+    @media(max-width:640px){.shell{padding:0 18px}.hero{min-height:480px}.hero-content{padding-top:45px;padding-bottom:95px}.hero-actions{flex-wrap:wrap}.search-grid,.search-grid.second,.venue-grid,.strip-grid,.package-grid,.wizard-grid,.option-grid,.dashboard-grid,.invite-layout{grid-template-columns:1fr}.section{padding:55px 0}.section-head{align-items:start;flex-direction:column}.gallery-main{height:260px}.thumb img{width:65px;height:52px}.panel{padding:18px}.invite-preview{min-height:380px;padding:22px}.floor{padding:9px}.zones{gap:7px}.zone{padding:7px}.table-btn{min-height:78px}.seat-layout{gap:12px}}
+    .plan-tools{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:14px}.plan-tools .field{min-width:0}.plan-tools select,.plan-tools input{width:100%;min-width:0}.floor.plan-indoor{background:linear-gradient(135deg,#e7dfd2,#f7f1e6);border:8px solid #d1b991}.floor.plan-outdoor{background:radial-gradient(circle at 20% 20%,#f2ead2 0 5%,transparent 6%),linear-gradient(145deg,#d9e8d5,#e7f0dd);border:8px solid #9cbc9c}.floor.plan-other{background:linear-gradient(120deg,#e5e9ed,#f4f0eb);border:8px solid #aabac8}.plan-banner{text-align:center;padding:16px;border-radius:12px;background:var(--navy);color:#fff;margin-bottom:12px}.plan-outdoor .plan-banner{background:#39755d;color:white;border-radius:50% 50% 12px 12px}.plan-other .plan-banner{background:#637c92;color:white}.plan-stage{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.plan-stage .feature-box{background:#fffaf0;border-color:#c8a86e}.plan-outdoor .plan-stage .feature-box{background:#e9f6e8;border-color:#8ab896}.plan-path{text-align:center;border:1px dashed #c8312f;border-radius:30px;padding:9px;margin:13px auto;max-width:60%;font-size:11px;font-weight:700;letter-spacing:1px;color:#a8231f}.plan-outdoor .plan-path{border-color:#689b77;color:#467556}.plan-tables{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:12px;align-items:center;padding:12px 0}.plan-tables.aisle{column-gap:24px}.plan-tables.garden{gap:20px 26px}.plan-table{min-height:73px;border:2px solid #c7a66a;background:#fff9ec;color:var(--navy);border-radius:50%;padding:9px 3px;font-size:12px;font-weight:700;box-shadow:0 5px 0 #d7c5a5;cursor:pointer}.plan-outdoor .plan-table{border-color:#6eaa7e;background:#f2faee;box-shadow:0 5px 0 #bad4b7}.plan-other .plan-table{border-radius:9px;border-color:#91a8bb;background:#f6f9fb;box-shadow:0 5px 0 #cbd6dd}.plan-table.active{outline:3px solid var(--navy);outline-offset:3px}.plan-table span{display:block;font-size:10px;font-weight:500}.plan-legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px}.plan-legend .feature-box{flex:1;min-width:110px}.plan-tables.garden .plan-table:nth-child(3n){transform:translateY(12px)}.plan-tables.aisle .plan-table:nth-child(even){transform:translateY(9px)}@media(max-width:800px){.plan-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.plan-tools{grid-template-columns:1fr}.plan-tables{gap:6px}.plan-table{min-height:58px;font-size:10px}.plan-tables.garden{gap:10px}.plan-tables.aisle{column-gap:9px}.plan-table span{font-size:9px}}
+    .floor .plan-banner{margin-bottom:14px}.floor .blueprint{display:grid;gap:12px;min-height:500px;padding:15px;position:relative}.floor .blueprint .bp-feature{display:grid;place-items:center;text-align:center;border:1px dashed #bca985;border-radius:10px;background:#fff9eb;color:#40536a;font-size:11px;font-weight:700;padding:8px;min-height:48px}.floor .blueprint .bp-stage{background:#1f3f8f;color:#fff;border:0}.floor .blueprint .bp-dance{background:repeating-linear-gradient(45deg,#f5ead4,#f5ead4 12px,#eee0c5 12px,#eee0c5 24px);border:2px solid #c8312f}.floor .blueprint .bp-entry{background:#e9eef1;border:2px dashed #6c899c}.floor .blueprint .bp-zone{border:1px dashed #ae9e85;border-radius:12px;padding:10px;background:#ffffffa8;display:flex;flex-direction:column;gap:8px;min-width:0}.bp-zone strong{font-size:11px;color:var(--navy);letter-spacing:1px}.bp-zone .bp-tables{display:grid;grid-template-columns:repeat(var(--table-cols,2),minmax(0,1fr));gap:9px;flex:1;align-content:center}.bp-zone .plan-table{min-height:59px;box-shadow:none}.floor .blueprint.palace{grid-template-columns:1fr 1fr .7fr 1fr 1fr;grid-template-rows:60px minmax(145px,1fr) 70px minmax(145px,1fr) 54px;border:9px double #b69d78;border-radius:45% 45% 12px 12px;background:#f5ede0}.palace .bp-stage{grid-area:1/2/2/5}.palace .bp-head{grid-area:2/3/3/4}.palace .bp-dance{grid-area:3/2/5/5}.palace .bp-entry{grid-area:5/2/6/5}.palace .bp-service{grid-area:5/5/6/6}.palace .bp-zone:nth-of-type(1){grid-area:2/1/4/2}.palace .bp-zone:nth-of-type(2){grid-area:2/5/4/6}.palace .bp-zone:nth-of-type(3){grid-area:4/1/6/2}.palace .bp-zone:nth-of-type(4){grid-area:4/5/5/6}.floor .blueprint.restaurant{grid-template-columns:1fr 1fr 1fr;grid-template-rows:58px minmax(155px,1fr) 90px minmax(130px,1fr);border:9px solid #b8a88d;border-radius:26px 26px 8px 8px;background:#f3eee5}.restaurant .bp-stage{grid-area:1/1/2/2}.restaurant .bp-head{grid-area:1/2/2/3}.restaurant .bp-service{grid-area:1/3/2/4}.restaurant .bp-dance{grid-area:3/2/4/3}.restaurant .bp-entry{grid-area:4/3/5/4}.restaurant .bp-zone:nth-of-type(1){grid-area:2/1/3/3}.restaurant .bp-zone:nth-of-type(2){grid-area:2/3/4/4}.restaurant .bp-zone:nth-of-type(3){grid-area:3/1/5/2}.restaurant .bp-zone:nth-of-type(4){grid-area:4/2/5/3}.floor .blueprint.garden{grid-template-columns:1fr 1fr 1fr 1fr;grid-template-rows:70px minmax(145px,1fr) 90px minmax(145px,1fr) 60px;background:radial-gradient(circle,#f5eecd 3px,transparent 5px) 0 0/35px 35px,#dcebd6;border:0;border-radius:34% 18% 30% 12%}.garden .bp-stage{grid-area:1/2/2/4;border-radius:45% 45% 8px 8px}.garden .bp-head{grid-area:2/2/3/3}.garden .bp-dance{grid-area:3/2/4/4;border-radius:50%}.garden .bp-entry{grid-area:5/4/6/5}.garden .bp-service{grid-area:5/1/6/2}.garden .bp-zone{border-color:#77a17c;background:#f8faefdf;border-radius:28px}.garden .bp-zone:nth-of-type(1){grid-area:2/1/3/2}.garden .bp-zone:nth-of-type(2){grid-area:2/4/3/5}.garden .bp-zone:nth-of-type(3){grid-area:4/1/5/3}.garden .bp-zone:nth-of-type(4){grid-area:4/3/5/5}.floor .blueprint.expo{grid-template-columns:1fr 1fr 1fr 1fr;grid-template-rows:70px minmax(160px,1fr) minmax(120px,1fr) 60px;border:9px solid #869aaa;border-radius:8px;background:#ecf0f1}.expo .bp-stage{grid-area:1/1/2/3}.expo .bp-head{grid-area:1/3/2/4}.expo .bp-service{grid-area:1/4/2/5}.expo .bp-dance{grid-area:2/2/4/4}.expo .bp-entry{grid-area:4/1/5/3}.expo .bp-zone:nth-of-type(1){grid-area:2/1/3/2}.expo .bp-zone:nth-of-type(2){grid-area:2/4/3/5}.expo .bp-zone:nth-of-type(3){grid-area:3/1/4/2}.expo .bp-zone:nth-of-type(4){grid-area:3/4/4/5}.blueprint.variant-one.palace .bp-stage{grid-column:1/4}.blueprint.variant-one.palace .bp-head{grid-area:1/4/2/6}.blueprint.variant-one.restaurant .bp-stage{grid-area:1/3/2/4}.blueprint.variant-one.restaurant .bp-service{grid-area:1/1/2/2}.blueprint.variant-one.garden .bp-stage{grid-area:1/1/2/3}.blueprint.variant-one.garden .bp-service{grid-area:5/3/6/4}.blueprint.variant-one.expo .bp-stage{grid-area:1/3/2/5}.blueprint.variant-one.expo .bp-service{grid-area:1/1/2/2}.blueprint.variant-two .bp-zone{border-style:solid}.blueprint.variant-two .bp-tables{--table-cols:1}.blueprint.variant-two.garden .bp-stage{grid-area:1/3/2/5}.blueprint.variant-two.restaurant .bp-entry{grid-area:4/1/5/2}.blueprint.variant-two.expo .bp-entry{grid-area:4/3/5/5}@media(max-width:640px){.floor .blueprint{gap:5px;padding:6px;min-height:430px}.floor .blueprint .bp-zone{padding:4px;gap:3px}.bp-zone .bp-tables{gap:3px}.bp-zone .plan-table{min-height:42px;font-size:9px;padding:2px}.floor .blueprint .bp-feature{font-size:9px;padding:2px}.bp-zone strong{font-size:9px}}
+
+    /* Celebrita: refreshed invitation templates */
+    .design-choices button{font-weight:700;color:#40536a;transition:background .2s,border-color .2s,transform .2s}
+    .design-choices button:hover{transform:translateY(-1px)}
+    .design-choices button.selected{background:#f8f2e7;color:#a8231f;box-shadow:0 4px 12px #1f3f8f10}
+    .invite-preview{position:relative;overflow:hidden;isolation:isolate;gap:9px;transition:background-color .2s ease}
+    .invite-preview.royal{border:9px double #c8312f;border-radius:12px;background-image:radial-gradient(circle at 50% 0,rgba(255,255,255,.72),transparent 48%);box-shadow:inset 0 0 0 5px rgba(200,49,47,.12)}
+    .invite-preview.royal:before,.invite-preview.royal:after{content:'✧';position:absolute;color:#c8312f;font-size:36px;z-index:-1}
+    .invite-preview.royal:before{top:18px;left:20px}.invite-preview.royal:after{right:20px;bottom:18px}
+    .invite-preview.royal .eyebrow{color:#a8231f}
+    .invite-preview.editorial{border:1px solid #283b4e;border-radius:3px;align-items:flex-start;text-align:left;padding:48px;background-image:linear-gradient(90deg,rgba(255,255,255,.55),transparent 65%)}
+    .invite-preview.editorial .eyebrow{color:#68798a;border-bottom:1px solid currentColor;padding-bottom:12px;width:100%}
+    .invite-preview.editorial h2{font-family:'DM Sans',sans-serif;font-size:clamp(30px,4vw,43px);font-weight:500;letter-spacing:-1.5px;max-width:340px}
+    .invite-preview.editorial p{max-width:310px}.invite-preview.editorial #preview-host{border-top:1px solid #283b4e;padding-top:14px;width:100%;color:#283b4e}
+    .invite-preview.botanical{border:2px solid #718b70;border-radius:48% 48% 14px 14px/13% 13% 14px 14px;background-image:radial-gradient(ellipse at 0 0,rgba(255,255,255,.72),transparent 45%),radial-gradient(ellipse at 100% 100%,rgba(255,255,255,.6),transparent 42%);outline:7px solid rgba(113,139,112,.18);outline-offset:-13px}
+    .invite-preview.botanical .eyebrow{color:#527454}.invite-preview.botanical h2{font-family:'Playfair Display',serif;font-style:italic;color:#365c43}
+    .invite-preview.botanical:before,.invite-preview.botanical:after{content:'❧';position:absolute;color:#6d946d;font-size:48px;opacity:.8;z-index:-1}
+    .invite-preview.botanical:before{left:15px;top:24px;transform:rotate(-35deg)}.invite-preview.botanical:after{right:15px;bottom:24px;transform:rotate(145deg)}
+    .language-switch{display:flex;align-items:center;gap:4px;flex:none}
+    .language-switch button{border:1px solid #718198;background:transparent;color:#e4e9ed;border-radius:7px;padding:7px 9px;font-size:11px;font-weight:700;cursor:pointer}
+    .language-switch button.active,.language-switch button:hover{background:#ffb3ae;color:#1f3f8f;border-color:#ffb3ae}
+    @media(max-width:800px){.topinner{flex-wrap:wrap}.language-switch{margin-left:auto}.nav{order:4;width:100%;display:none;flex-direction:column;align-items:stretch;gap:5px;padding:0 0 15px}.nav.open{display:flex}.nav button{text-align:left}}
+    .social-link{display:inline-flex;align-items:center;gap:9px;color:#f1d29c;font-weight:700;margin:7px 0}.social-link:hover{color:#fff}
+    /* Distinctive table appearance for indoor, outdoor and multipurpose layouts */
+    .floor.plan-indoor{background:linear-gradient(145deg,#e9dfd0,#faf5eb);border:9px solid #c4a879;box-shadow:inset 0 0 0 3px #f8f0e2}
+    .floor.plan-outdoor{background:radial-gradient(circle at 12px 12px,#a8c69b 1.5px,transparent 2px) 0 0/28px 28px,linear-gradient(145deg,#d9ead4,#edf4df);border:9px solid #83a985;box-shadow:inset 0 0 0 3px #f4f8e9}
+    .floor.plan-other{background:linear-gradient(135deg,#dfe8ef,#f5f7f8);border:9px solid #91a8ba;box-shadow:inset 0 0 0 3px #fff}
+    .plan-indoor .blueprint{background-color:#f8f0e3}.plan-outdoor .blueprint{background-color:#e6f0df}.plan-other .blueprint{background-color:#eef3f6}
+    .plan-indoor .bp-zone{background:rgba(255,251,242,.92);border-color:#c5ad86}
+    .plan-outdoor .bp-zone{background:rgba(248,253,241,.9);border-color:#8daf8e;border-radius:22px}
+    .plan-other .bp-zone{background:rgba(250,253,255,.94);border-color:#9eb2c1;border-radius:5px}
+    .plan-indoor .plan-table{border-radius:50%;background:linear-gradient(#fffaf0,#f1e3c8);border-color:#bd9b61;color:#73582f;box-shadow:0 4px 0 #d6c19b}
+    .plan-outdoor .plan-table{border-radius:42% 42% 16px 16px;background:linear-gradient(#f8fff3,#dcebd4);border-color:#78a67a;color:#3f7048;box-shadow:0 4px 0 #b5d0ad}
+    .plan-other .plan-table{border-radius:7px;background:linear-gradient(#fff,#e5edf2);border:2px solid #91a8ba;color:#476174;box-shadow:0 3px 0 #c4d1d9}
+    @media(max-width:640px){.invite-preview.editorial{padding:30px 24px}.invite-preview.botanical:before{left:5px}.invite-preview.botanical:after{right:5px}}
+
+  .plan-table.partial{background:#dbe6fb!important;border-color:#1f3f8f!important}.plan-table.full{background:#f8d9d7!important;border-color:#c8312f!important;color:#8b1f1c!important}.plan-table.active{outline:3px solid #1f3f8f}.guest-mode .nav,.guest-mode #menu-toggle,.guest-mode .footer{display:none!important}.seat-groups .option{width:100%;margin-bottom:8px}</style>
+ </head>
+ <body>
+  <header class="topbar">
+   <div class="shell topinner">
+    <a href="#home" class="brand" id="wordmark" onclick="navigate('home')">Celebrita<span>✦</span></a>
+    <nav class="nav" id="main-nav" aria-label="Əsas naviqasiya">
+     <button data-view="home" class="active">Ana səhifə</button><button data-view="venues">Məkanlar</button><button data-view="dashboard">Rezervasiyalarım</button><button data-view="invitations">Dəvətnamələrim</button><button data-view="seating">Məkan planları</button><button data-view="admin" id="admin-nav" class="hidden">Məkan idarəetməsi</button><button data-view="profile" class="profile-nav">Profil</button>
+    </nav>
+    <div class="language-switch" role="group" aria-label="Dil seçimi">
+     <button type="button" data-lang="az" class="active" aria-pressed="true">AZ</button>
+     <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+     <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button id="menu-toggle" class="mobile-menu" aria-label="Menyunu aç"><i data-lucide="menu"></i></button>
+   </div>
+  </header>
+  <main>
+   <section id="home" class="view active">
+    <div class="hero">
+     <div class="shell hero-content">
+      <div class="eyebrow">Xatirələr burada başlayır</div>
+      <h1>Hər özəl günə
+       <br>
+       layiq bir məkan.</h1>
+      <p>Toy, ad günü və həyatın bütün gözəl anları üçün məkanları kəşf edin, planlayın və sevdiklərinizi bir araya gətirin.</p>
+      <div class="hero-actions">
+       <button class="btn btn-primary" onclick="document.getElementById('search-name').focus();document.getElementById('search-box').scrollIntoView({behavior:'smooth'})">Məkan axtar <i data-lucide="arrow-right"></i></button><button class="btn btn-light" onclick="navigate('dashboard')">İdarə panelinə bax</button>
+      </div>
+     </div>
+    </div>
+    <div class="shell search-wrap" id="search-box">
+     <div class="search-panel">
+      <div class="search-grid">
+       <div class="field">
+        <label for="search-name">Məkan adı</label><input id="search-name" placeholder="Məsələn, Grand Palace">
+       </div>
+       <div class="field">
+        <label for="search-event">Tədbir növü</label><select id="search-event"><option value="">Bütün tədbirlər</option><option>Toy</option><option>Ad günü</option><option>Nişan</option><option>Korporativ</option><option>Digər</option></select>
+       </div>
+       <div class="field">
+        <label for="search-region">Region</label><select id="search-region"><option value="">Bütün regionlar</option><option>Bakı</option><option>Abşeron</option><option>Bölgə</option></select>
+       </div>
+       <div class="field">
+        <label for="search-price">Maks. qiymət / nəfər</label><select id="search-price"><option value="">İstənilən qiymət</option><option value="80">80 ₼-dək</option><option value="120">120 ₼-dək</option><option value="180">180 ₼-dək</option><option value="300">300 ₼-dək</option></select>
+       </div>
+      </div>
+      <div class="search-grid second">
+       <div class="field">
+        <label for="search-guests">Qonaq sayı</label><input id="search-guests" type="number" min="1" placeholder="Neçə nəfər?">
+       </div>
+       <div class="field">
+        <label for="search-date">Tarix</label><input id="search-date" type="date">
+       </div>
+       <div class="field">
+        <label for="search-time">Saat</label><input id="search-time" type="time">
+       </div>
+       <div class="field">
+        <label for="search-type">Məkan növü</label><select id="search-type"><option value="">Hamısı</option><option>Şadlıq sarayı</option><option>Restoran</option><option>Açıq hava</option></select>
+       </div>
+       <button class="btn btn-dark" id="search-button"><i data-lucide="search"></i> Məkan axtar</button>
+      </div>
+     </div>
+    </div>
+    <section class="section">
+     <div class="shell">
+      <div class="section-head">
+       <div>
+        <div class="eyebrow">Seçilmiş məkanlar</div>
+        <h2>Sizin üçün seçdiklərimiz</h2>
+        <p>Hər zövqə və hər tədbirə uyğun ünvanlar.</p>
+       </div>
+       <button class="btn btn-outline" onclick="navigate('venues')">Bütün məkanlar <i data-lucide="arrow-right"></i></button>
+      </div>
+      <div id="home-venues" class="venue-grid"></div>
+     </div>
+    </section>
+    <div class="steps-strip">
+     <div class="shell strip-grid">
+      <div class="strip-item">
+       <span class="strip-icon"><i data-lucide="search"></i></span>
+       <div>
+        <strong>Məkanı tapın</strong><span class="small muted">Filterlərlə ideal ünvanı seçin.</span>
+       </div>
+      </div>
+      <div class="strip-item">
+       <span class="strip-icon"><i data-lucide="calendar-check"></i></span>
+       <div>
+        <strong>Asanlıqla rezerv edin</strong><span class="small muted">Paketinizi və tarixinizi müəyyən edin.</span>
+       </div>
+      </div>
+      <div class="strip-item">
+       <span class="strip-icon"><i data-lucide="send"></i></span>
+       <div>
+        <strong>Sevdiklərinizi dəvət edin</strong><span class="small muted">Dəvətnamə hazırlayın, cavabları izləyin.</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="venues" class="view page-pad">
+    <div class="shell">
+     <div class="page-title">
+      <div class="eyebrow">Məkan kataloqu</div>
+      <h2>Öz məkanınızı kəşf edin</h2>
+      <p class="muted" id="results-caption">Seçilmiş məkanlar</p>
+     </div>
+     <div id="venue-results" class="venue-grid"></div>
+    </div>
+   </section>
+   <section id="detail" class="view page-pad">
+    <div class="shell">
+     <button class="btn btn-ghost" onclick="navigate('venues')">← Məkanlara qayıt</button>
+     <div id="detail-content" style="margin-top:25px"></div>
+    </div>
+   </section>
+   <section id="booking" class="view page-pad">
+    <div class="shell wizard">
+     <div class="eyebrow">Rahat rezervasiya</div>
+     <h2>Özəl gününüzü planlayın</h2>
+     <p class="muted" id="step-label"></p>
+     <div class="stepper" id="stepper"></div>
+     <div class="panel" id="step-content"></div>
+    </div>
+   </section>
+   <section id="dashboard" class="view page-pad">
+    <div class="shell">
+     <div class="section-head">
+      <div>
+       <div class="eyebrow">Ev sahibinin paneli</div>
+       <h2>Tədbirləriniz bir baxışda</h2>
+       <p>Rezervasiya, dəvətnamə və qonaq cavablarını izləyin.</p>
+      </div>
+      <button class="btn btn-primary" onclick="navigate('invitations')">Dəvətnamə yarat</button>
+     </div>
+     <div id="dashboard-content" class="dashboard-grid"></div>
+    </div>
+   </section>
+   <section id="invitations" class="view page-pad">
+    <div class="shell">
+     <div class="eyebrow">Şəxsi dəvətnamə</div>
+     <h2>Sevincinizi paylaşın</h2>
+     <p class="muted">Dizaynı seçin, detalları əlavə edin və qonaq görünüşünü açın.</p>
+     <div class="invite-layout" style="margin-top:25px">
+      <div class="panel">
+       <form id="invite-form" class="form-stack">
+        <div class="field">
+         <label for="invite-booking">Rezervasiya</label><select id="invite-booking"></select>
+        </div>
+        <div>
+         <label class="small muted">Dizayn seçimi</label>
+         <div class="design-choices" id="design-choices">
+          <button type="button" data-design="royal" class="selected">✦ Royal</button><button type="button" data-design="editorial">◇ Minimal</button><button type="button" data-design="botanical">❀ Botanical</button>
+         </div>
+        </div>
+        <div class="field">
+         <label for="invite-color">Fon rəngi</label><input type="color" id="invite-color" value="#f7eee0">
+        </div>
+        <div class="wizard-grid">
+         <div class="field">
+          <label for="invite-title">Tədbirin adı</label><input id="invite-title" required placeholder="Möhtəşəm toy gecəsi">
+         </div>
+         <div class="field">
+          <label for="invite-host">Ev sahibinin adı</label><input id="invite-host" required placeholder="Aysel və Murad">
+         </div>
+         <div class="field">
+          <label for="invite-date">Tarix</label><input type="date" id="invite-date" required>
+         </div>
+         <div class="field">
+          <label for="invite-time">Saat</label><input type="time" id="invite-time" required>
+         </div>
+        </div>
+        <div class="field">
+         <label for="invite-venue">Məkan</label><input id="invite-venue" required>
+        </div>
+        <div class="field">
+         <label for="invite-message">Dəvətnamə mətni</label><textarea id="invite-message" required>Hörmətli qonaq, sizi seçdiyimiz tarixdə seçdiyimiz məkanda keçiriləcək tədbirimizə dəvət edirik. Sizinlə birlikdə qeyd etməkdən şad olarıq!</textarea>
+        </div>
+        <div class="field">
+         <label for="invite-link">Paylaşılacaq link</label><input id="invite-link" readonly aria-describedby="link-hint"><span id="link-hint" class="statusline">Dəvətnamə saxlandıqdan sonra link yaranacaq.</span>
+        </div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap">
+         <button type="submit" class="btn btn-primary">Dəvətnamə yarat</button><button type="button" id="copy-link" class="btn btn-outline">Linki kopyala</button><button type="button" id="preview-guest" class="btn btn-ghost">Qonaq görünüşü</button>
+        </div>
+       </form>
+      </div>
+      <div>
+       <div class="invite-preview royal" id="invite-preview">
+        <div class="eyebrow">Celebrita ilə</div>
+        <div style="font-size:32px;color:var(--gold)">✦</div>
+        <h2 id="preview-title" translate="no">Özəl günümüz</h2>
+        <p id="preview-message" translate="no">Hörmətli qonaq, sizi özəl günümüzdə bizimlə birlikdə olmağa dəvət edirik.</p>
+        <strong id="preview-date" translate="no">Tarix • Saat</strong>
+        <p id="preview-venue" translate="no">Məkan</p>
+        <div class="eyebrow" id="preview-host" translate="no">Sizi gözləyirik</div>
+       </div>
+       <div class="panel" style="margin-top:15px">
+        <h3>Saxlanmış dəvətnamələr</h3>
+        <div id="saved-invites"></div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="guest" class="view page-pad">
+    <div class="shell guest-page">
+     <div id="guest-card"></div>
+    </div>
+   </section>
+   <section id="seating" class="view page-pad">
+    <div class="shell">
+     <div class="eyebrow">Məkanların daxili planları</div>
+     <h2>Tədbirinizə uyğun məkan planı</h2>
+     <p class="muted">Məkan, tədbir növü və qonaq sayını seçin. Masaların düzülüşü məkana görə hazırdır. Qonaq qrupunu seçib masaya toxunaraq yerləşdirin, doluluq masanın üstündə görünür.</p>
+     <div class="plan-tools">
+      <div class="field">
+       <label for="seat-booking">Rezervasiya (istəyə bağlı)</label><select id="seat-booking"><option value="">Sərbəst baxış</option></select>
+      </div>
+      <div class="field">
+       <label for="plan-venue">Məkan</label><select id="plan-venue"></select>
+      </div>
+      <div class="field">
+       <label for="plan-type">Məkan növü</label><select id="plan-type"><option value="indoor">Qapalı zal</option><option value="outdoor">Açıq hava</option><option value="other">Digər tədbir məkanı</option></select>
+      </div>
+      <div class="field">
+       <label for="plan-event">Tədbir növü</label><select id="plan-event"><option>Toy</option><option>Nişan</option><option>Ad günü</option><option>Korporativ</option><option>Digər</option></select>
+      </div>
+      <div class="field">
+       <label for="plan-guests">Qonaq sayı</label><input id="plan-guests" type="number" min="1" value="50">
+      </div>
+      <div class="field">
+       <label for="plan-select">Məkanın plan dizaynı</label><select id="plan-select"></select>
+      </div>
+     </div>
+     <div class="seat-layout">
+      <div class="floor" id="floor-plan" aria-label="İnteraktiv məkan planı"></div>
+      <aside class="panel">
+       <h3 id="plan-heading">Plan detalları</h3>
+       <div id="plan-summary"></div>
+       <div id="table-detail" aria-live="polite"></div>
+      </aside>
+     </div>
+    </div>
+   </section>
+   <section id="admin" class="view page-pad"><div class="shell"><div class="eyebrow">Admin paneli</div><h2>Məkanların idarə edilməsi</h2><div class="panel"><h3 id="venue-form-title">Yeni məkan əlavə et</h3><form id="venue-admin-form"><input type="hidden" id="admin-venue-id"><div class="wizard-grid"><div class="field"><label for="admin-venue-name">Məkanın adı</label><input id="admin-venue-name" required maxlength="100"></div><div class="field"><label for="admin-venue-region">Şəhər / region</label><input id="admin-venue-region" required maxlength="50"></div><div class="field"><label for="admin-venue-type">Məkan növü</label><input id="admin-venue-type" required maxlength="50" placeholder="Restoran / Şadlıq sarayı"></div><div class="field"><label for="admin-venue-price">Adambaşı qiymət (₼)</label><input id="admin-venue-price" type="number" min="1" required></div><div class="field"><label for="admin-venue-capacity">Tutum</label><input id="admin-venue-capacity" type="number" min="1" required></div><div class="field"><label for="admin-venue-rating">Reytinq</label><input id="admin-venue-rating" type="number" min="0" max="5" step="0.1" value="0"></div></div><div class="field"><label for="admin-venue-desc">Təsvir</label><textarea id="admin-venue-desc" maxlength="2000"></textarea></div><div class="field"><label for="admin-venue-images">Şəkil URL-ləri (hər sətirdə bir URL)</label><textarea id="admin-venue-images" placeholder="https://..."></textarea></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" type="submit">Yadda saxla</button><button class="btn btn-ghost" type="button" id="admin-venue-cancel">Formanı təmizlə</button></div></form></div><div class="panel" style="margin-top:18px"><h3>Mövcud məkanlar</h3><div id="admin-venue-list">Yüklənir...</div></div></div></section>
+   <section id="profile" class="view page-pad">
+    <div class="shell" style="max-width:700px">
+     <div class="eyebrow">Profil</div>
+     <h2>Planlamaya başlayın</h2>
+     <div class="panel">
+      <p>Profil məlumatlarınızı daxil edin və ya sürətli görünüş seçin.</p>
+      <div id="auth-forms">
+       <div class="field"><label for="auth-name">Ad və soyad (qeydiyyat üçün)</label><input id="auth-name" autocomplete="name" placeholder="Ad Soyad"></div>
+       <div class="field"><label for="profile-email">Email</label><input id="profile-email" type="email" autocomplete="email" placeholder="ad@example.com"></div>
+       <div class="field"><label for="auth-password">Şifrə</label><input id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="Ən azı 8 simvol"></div>
+       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:15px">
+        <button id="email-demo" class="btn btn-primary">Daxil ol</button><button id="signup-btn" class="btn btn-outline">Qeydiyyatdan keç</button>
+       </div>
+       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center"><button id="forgot-btn" class="btn btn-ghost">Şifrəni unutmusunuz?</button><button id="google-demo" class="btn btn-outline">G · Google ilə daxil ol</button></div>
+      </div>
+      <div id="signed-in-panel" class="hidden"><p class="notice success">Hesabınıza daxil olmusunuz.</p><button id="logout-btn" class="btn btn-ghost">Çıxış</button></div>
+      <p id="profile-status" class="notice info">Hazırda qonaq görünüşündəsiniz.</p>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="footer">
+   <div class="shell">
+    <span class="brand">Celebrita<span>✦</span></span>
+    <p>Özəl anlar, unudulmaz məkanlar.</p>
+    <div class="footer-contact" style="display:flex;gap:18px;flex-wrap:wrap;margin:18px 0"><a id="footer-instagram" class="social-link hidden" href="#" target="_blank" rel="noopener noreferrer">◎ Instagram</a><a id="footer-phone" class="social-link hidden" href="#">☎ Telefon</a><a id="footer-email" class="social-link hidden" href="#">✉ Email</a></div>
+    <span class="small">© Celebrita</span>
+   </div>
+  </footer>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <div id="otp-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="otp-title">
+   <div class="modal">
+    <div id="otp-eyebrow" class="eyebrow">Ödəniş təsdiqi</div>
+    <h2 id="otp-title">OTP kodunu daxil edin</h2>
+    <p id="otp-description" class="muted small">Email ünvanınıza göndərilən 6 rəqəmli kodu daxil edin.</p>
+    <div id="otp-demo-code" class="notice info">Təsdiq kodu email ünvanınıza göndəriləcək.</div>
+    <div class="field">
+     <label for="otp-input">6 rəqəmli kod</label><input id="otp-input" inputmode="numeric" maxlength="6" placeholder="000000">
+    </div>
+    <div id="otp-error" class="notice error hidden"></div>
+    <div class="modal-actions">
+     <button id="otp-cancel" class="btn btn-ghost">Bağla</button><button id="otp-resend" class="btn btn-outline">Yenidən OTP göndər</button><button id="otp-confirm" class="btn btn-primary">Təsdiqlə</button>
+    </div>
+   </div>
+  </div>
+  <div id="forgot-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="forgot-title"><div class="modal"><h2 id="forgot-title">Şifrəni yenilə</h2><p class="small muted">Email ünvanınızı yazın. Şifrə yeniləmə linki göndəriləcək.</p><div class="field"><label for="forgot-email">Email</label><input id="forgot-email" type="email" placeholder="ad@example.com"></div><div id="forgot-message" class="notice info hidden"></div><div class="modal-actions"><button id="forgot-close" class="btn btn-ghost">Bağla</button><button id="forgot-submit" class="btn btn-primary">Link göndər</button></div></div></div>
+  <div id="reset-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-title"><div class="modal"><h2 id="reset-title">Yeni şifrə</h2><p class="small muted">Yeni şifrənizi iki dəfə daxil edin.</p><div class="field"><label for="reset-password">Yeni şifrə</label><input id="reset-password" type="password" minlength="8" autocomplete="new-password"></div><div class="field"><label for="reset-password-confirm">Yeni şifrəni təkrarlayın</label><input id="reset-password-confirm" type="password" minlength="8" autocomplete="new-password"></div><div id="reset-message" class="notice info hidden"></div><div class="modal-actions"><button id="reset-submit" class="btn btn-primary">Şifrəni yenilə</button></div></div></div>
+  <script>
+const photoItems = [
+  {
+    url: "https://images.pexels.com/photos/30311728/pexels-photo-30311728.jpeg",
+    alt: "Luxurious ballroom beautifully arranged for a grand evening event, with chandeliers illuminating the decor."
+  },
+  {
+    url: "https://images.pexels.com/photos/17057003/pexels-photo-17057003.jpeg",
+    alt: "Elegant restaurant interior featuring lush indoor trees and sophisticated dining setup, perfect for upscale events."
+  },
+  {
+    url: "https://images.pexels.com/photos/38617091/pexels-photo-38617091.jpeg",
+    alt: "Charming outdoor wedding setup at twilight with elegant decorations and a visible moon."
+  },
+  {
+    url: "https://images.pexels.com/photos/33852468/pexels-photo-33852468.jpeg",
+    alt: "Opulent wedding banquet hall featuring grand chandeliers and elegant decor."
+  }
+];
+
+const photos = photoItems.map((p) => p.url);
+
+function isSafeImageUrl(u) {
+  if (typeof u !== "string") return false;
+  const s = u.trim();
+  if (!s || s === "undefined" || s === "null" || s === "[object Object]") return false;
+  if (/^https?:\/\//i.test(s) || s.startsWith("/") || s.startsWith("./") || s.startsWith("data:image/")) {
+    return true;
+  }
+  return false;
+}
+
+function normalizeImages(imgs, fallbackAlt = "Məkan şəkli") {
+  let list = imgs;
+  if (typeof list === "string") {
+    try {
+      const parsed = JSON.parse(list);
+      list = Array.isArray(parsed) ? parsed : [list];
+    } catch {
+      list = list.trim() ? [list.trim()] : [];
+    }
+  }
+  if (!Array.isArray(list)) list = [];
+
+  const cleaned = list
+    .map((item, idx) => {
+      const rawUrl = typeof item === "string" ? item : (item?.url || item?.src || item?.image || "");
+      const url = typeof rawUrl === "string" ? rawUrl.trim() : "";
+      if (!isSafeImageUrl(url)) return null;
+      const alt = (typeof item === "object" && item?.alt)
+        ? String(item.alt)
+        : (photoItems[idx % photoItems.length]?.alt || fallbackAlt);
+      return { url, alt };
+    })
+    .filter(Boolean);
+
+  if (cleaned.length) return cleaned;
+  return photoItems.map((p) => ({ url: p.url, alt: p.alt }));
+}
+
+let venues=[
+ {id:"grand",name:"Grand Palace Baku",region:"Bakı",type:"Şadlıq sarayı",price:85,capacity:500,rating:"4.9",events:["Toy","Nişan","Ad günü","Korporativ","Digər"],images:normalizeImages([photos[0],photos[3],photos[1],photos[2]],"Grand Palace Baku"),desc:"Zərif dekorasiya, geniş zal və xüsusi günləriniz üçün yaddaqalan atmosfer."},
+ {id:"sahil",name:"Sahil Garden",region:"Abşeron",type:"Açıq hava",price:70,capacity:220,rating:"4.8",events:["Toy","Nişan","Ad günü","Digər"],images:normalizeImages([photos[2],photos[1],photos[0],photos[3]],"Sahil Garden"),desc:"Açıq havada, işıqlar altında unudulmaz bayram axşamları."},
+ {id:"mirvari",name:"Mirvari Restaurant",region:"Bakı",type:"Restoran",price:55,capacity:140,rating:"4.7",events:["Ad günü","Nişan","Korporativ","Digər"],images:normalizeImages([photos[1],photos[3],photos[2],photos[0]],"Mirvari Restaurant"),desc:"Zövqlü interyer və səmimi atmosferdə xüsusi görüşlər."},
+ {id:"royal",name:"Royal Garden Hall",region:"Abşeron",type:"Şadlıq sarayı",price:95,capacity:400,rating:"4.9",events:["Toy","Nişan","Korporativ","Digər"],images:normalizeImages([photos[3],photos[0],photos[2],photos[1]],"Royal Garden Hall"),desc:"Böyük mərasimlər üçün təntənəli zal və peşəkar xidmət."},
+ {id:"gence",name:"Gəncə Zirvə Sarayı",region:"Bölgə",type:"Şadlıq sarayı",price:60,capacity:350,rating:"4.6",events:["Toy","Nişan","Ad günü","Korporativ","Digər"],images:normalizeImages([photos[3],photos[0],photos[1],photos[2]],"Gəncə Zirvə Sarayı"),desc:"Regionda toy və nişan üçün geniş zal və səmimi xidmət."}
+];
+let packages=[
+ {name:"Sadə Paket",price:55,services:"Zal xidməti, servis və standart dekor",menu:"Soyuq qəlyanaltılar, mövsüm salatı, toyuq yeməyi, desert və içkilər"},
+ {name:"Klassik Paket",price:75,services:"Zal xidməti, klassik dekor, musiqi avadanlığı",menu:"Qəlyanaltı çeşidləri, iki salat, isti yemək, meyvə, desert və içkilər"},
+ {name:"Premium Paket",price:110,services:"Premium dekor, aparıcı, foto guşəsi və servis",menu:"Zəngin qəlyanaltılar, üç salat, kabab və isti yeməklər, tort, meyvə və içkilər"},
+ {name:"Zirvə Paket",price:150,services:"Tam dekor konsepti, canlı musiqi, foto guşəsi və VIP servis",menu:"Seçilmiş qəlyanaltılar, dəniz məhsulları, isti yeməklər, xüsusi desertlər və içkilər"}
+];
+let pkgMult=[1,1.35,1.9,2.6];function pkgPrice(v,i){return Math.round(v.price*pkgMult[i])}
+let backendRecords=[],sdkReady=true,selectedVenue=venues[0],galleryIndex=0,bookingStep=0,booking={venue:"grand",package:1,date:"",time:"18:00",guests:80,name:"",email:"",phone:"",event:"Toy"},otpPurpose="booking",otpEmail="",design="royal",activeInvite=null,lastSavedInvite=null;
+// ===== BACKEND API =====
+// Frontend backend-in öz içindən (public/index.html) verilirsə boş qalsın.
+// Frontend ayrı serverdədirsə (məs. Live Server) bura backend ünvanını yazın: "http://localhost:3000"
+const API_BASE_URL="";
+let currentUser=null,lastOtpToken="",refreshPromise=null;
+async function rawFetch(method,path,body){
+ const res=await fetch(API_BASE_URL+path,{method,credentials:"include",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined});
+ let data=null;try{data=await res.json()}catch{}
+ return{res,data}
+}
+function tryRefresh(){
+ refreshPromise=refreshPromise||rawFetch("POST","/api/auth/refresh").then(r=>r.res.ok).catch(()=>false).finally(()=>{refreshPromise=null});
+ return refreshPromise
+}
+async function api(method,path,body,retry=true){
+ let r;
+ try{r=await rawFetch(method,path,body)}catch{throw new Error("Serverə qoşulmaq mümkün olmadı.")}
+ // access token bitibsə, refresh token ilə səssizcə yeniləyib sorğunu təkrar edirik
+ if(r.res.status===401&&retry&&!path.startsWith("/api/auth/")){
+  if(await tryRefresh())return api(method,path,body,false);
+  if(currentUser){applyUser(null);backendRecords=[...publicRows];seats={};notifyRowsChanged()}
+ }
+ if(!r.res.ok){const e=new Error(r.data?.message||"Xəta baş verdi ("+r.res.status+")");e.status=r.res.status;throw e}
+ return r.data||{}
+}
+async function authRequest(path,payload){return api("POST",path,payload)}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const data=(type)=>backendRecords.filter(r=>r.record_type===type).map(r=>{try{return {...JSON.parse(r.payload),__backendId:r.__backendId}}catch{return null}}).filter(Boolean);
+const bookings=()=>data("booking"), invites=()=>data("invite"), rsvps=()=>data("rsvp");
+function icon(){if(window.lucide)lucide.createIcons()}
+function toast(text){$("toast").textContent=text;$("toast").classList.remove("hidden");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),4300)}
+function navigate(view){document.body.classList.toggle("guest-mode",view==="guest");document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===view));document.querySelectorAll(".nav [data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===view));$("main-nav").classList.remove("open");if(view==="dashboard")renderDashboard();if(view==="invitations"){renderInviteBookings();renderSavedInvites()}if(view==="seating")renderSeating();if(view==="admin")renderAdminVenues();window.scrollTo({top:0,behavior:"smooth"});icon()}
+document.querySelectorAll(".nav [data-view]").forEach(b=>b.onclick=()=>navigate(b.dataset.view));
+$("menu-toggle").onclick=()=>$("main-nav").classList.toggle("open");
+function venueCard(v,i){
+ const imgs=normalizeImages(v.images,v.name||"Məkan şəkli");
+ const cover=imgs[0]||photoItems[0];
+ return `<article class="card venue-card"><img id="venue-image-${i}" src="${esc(cover.url)}" alt="${esc(cover.alt)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(photoItems[0].url)}'"><div class="card-body"><div class="card-top"><span class="tag">${esc(v.type)}</span><span class="rating">★ ${esc(v.rating)}</span></div><h3 style="margin-top:15px">${esc(v.name)}</h3><span class="small muted">⌖ ${esc(v.region)} · ${esc(v.capacity)} nəfərə qədər</span><div class="meta-row"><span>Başlanğıc qiymət</span><span class="price">${esc(v.price)} ₼ <small>/ nəfər</small></span></div><button class="btn btn-outline" onclick="openVenue('${esc(v.id)}')">Məkanı kəşf et <i data-lucide="arrow-right"></i></button></div></article>`
+}
+function renderVenues(list=venues){
+ $("home-venues").innerHTML=venues.slice(0,3).map((v,i)=>venueCard(v,i)).join("");
+ $("venue-results").innerHTML=list.length?list.map((v,i)=>venueCard(v,i)).join(""):'<div class="panel">Bu filterlərə uyğun məkan tapılmadı. Seçimləri dəyişib yenidən axtarın.</div>';
+ $("results-caption").textContent=`${list.length} məkan göstərilir`;
+ icon()
+}
+$("search-button").onclick=()=>{let q=$("search-name").value.trim().toLocaleLowerCase("az"),event=$("search-event").value,region=$("search-region").value,max=+$("search-price").value,guests=+$("search-guests").value,type=$("search-type").value,date=$("search-date").value,time=$("search-time").value;let list=venues.filter(v=>(!q||v.name.toLocaleLowerCase("az").includes(q))&&(!event||v.events.includes(event))&&(!region||v.region===region)&&(!max||v.price<=max)&&(!guests||v.capacity>=guests)&&(!type||v.type===type));renderVenues(list);navigate("venues");if(date||time)toast("Tarix və saat rezervasiya mərhələsinə ötürüldü.");booking.date=date||booking.date;booking.time=time||booking.time;booking.guests=guests||booking.guests;booking.event=event||booking.event};
+function openVenue(id){selectedVenue=venues.find(v=>v.id===id)||venues[0];galleryIndex=0;renderDetail();navigate("detail")}
+function renderDetail(){
+ let v=selectedVenue||venues[0];
+ const imgs=normalizeImages(v.images,v.name||"Məkan şəkli");
+ if(galleryIndex>=imgs.length)galleryIndex=0;
+ let p=imgs[galleryIndex]||photoItems[0];
+ $("detail-content").innerHTML=`<div class="section-head"><div><div class="eyebrow">${esc(v.type)} · ${esc(v.region)}</div><h2>${esc(v.name)}</h2><span class="rating">★ ${esc(v.rating)} / 5</span></div><span class="tag">${esc(v.capacity)} nəfərə qədər</span></div><div class="detail-layout"><div><img id="detail-main-image" class="gallery-main" src="${esc(p.url)}" alt="${esc(p.alt)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(photoItems[0].url)}'"><div class="thumbs">${imgs.map((im,i)=>`<button type="button" class="thumb ${i===galleryIndex?'selected':''}" onclick="galleryIndex=${i};renderDetail()" aria-label="Şəkil ${i+1}"><img id="detail-thumb-${i}" src="${esc(im.url)}" alt="${esc(im.alt)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(photoItems[0].url)}'"></button>`).join("")}</div><div class="panel" style="margin-top:22px"><h3>Məkan haqqında</h3><p class="muted">${esc(v.desc)}</p><h3>Menyu paketləri</h3><div class="package-grid">${packages.map((pkg,pi)=>`<div class="package-card"><strong>${esc(pkg.name)}</strong><div class="price">${pkgPrice(v,pi)} ₼ <small>/ nəfər</small></div><p class="small"><b>Xidmətlər:</b> ${esc(pkg.services)}</p><p class="small muted"><b>Menyu:</b> ${esc(pkg.menu)}</p></div>`).join("")}</div></div></div><aside class="panel detail-side"><div class="eyebrow">Başlanğıc qiymət</div><div class="price" style="font-size:32px">${esc(v.price)} ₼ <small>/ nəfər</small></div><p class="muted">${esc(v.region)} · ${esc(v.capacity)} nəfərə qədər</p><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><p>Özəl gününüzə ilk addımı atın. Paket və tarixi növbəti mərhələdə seçəcəksiniz.</p><button class="btn btn-primary" style="width:100%" onclick="startBooking('${esc(v.id)}')">Rezervasiya et <i data-lucide="arrow-right"></i></button><button class="btn btn-outline" style="width:100%;margin-top:10px" onclick="openVenuePlan('${esc(v.id)}')">Məkan planlarına bax <i data-lucide="layout-grid"></i></button></aside></div>`;
+ icon()
+}
+function startBooking(id){if(!currentUser){toast("Rezervasiya üçün əvvəlcə profildən (email və ya Google) daxil olun.");navigate("profile");return}booking={venue:id||selectedVenue.id,package:1,date:booking.date||"",time:booking.time||"18:00",guests:booking.guests||80,name:currentUser.name||"",email:currentUser.email||"",phone:"",event:booking.event||"Toy"};bookingStep=1;renderBooking();navigate("booking")}
+const stepNames=["Məkan seçimi","Paket seçimi","Tarix və saat","Qonaq sayı","Əlaqə məlumatları","Yekun sifariş və ödəniş"];
+function renderBooking(){let v=venues.find(x=>x.id===booking.venue)||venues[0],p=packages[booking.package]||packages[0];$("step-label").textContent=`${bookingStep+1}/6 · ${stepNames[bookingStep]}`;$("stepper").innerHTML=stepNames.map((_,i)=>`<div class="step-dot ${i<=bookingStep?'done':''}" title="${stepNames[i]}"></div>`).join("");let body="";
+if(bookingStep===0)body=`<h3>Məkanı seçin</h3><div class="option-grid">${venues.map(x=>`<button class="option ${booking.venue===x.id?'selected':''}" onclick="booking.venue='${esc(x.id)}';renderBooking()"><strong>${esc(x.name)}</strong><br><span class="small muted">${esc(x.region)} · ${esc(x.capacity)} nəfər · ${esc(x.price)} ₼-dən</span></button>`).join("")}</div>`;
+if(bookingStep===1)body=`<h3>Menyu paketi</h3><div class="option-grid">${packages.map((x,i)=>`<button class="option ${booking.package===i?'selected':''}" onclick="booking.package=${i};renderBooking()"><strong>${esc(x.name)} — ${pkgPrice(v,i)} ₼/nəfər</strong><p class="small">${esc(x.services)}</p><span class="small muted">${esc(x.menu)}</span></button>`).join("")}</div>`;
+if(bookingStep===2)body=`<h3>Tarix və saatı seçin</h3><div class="wizard-grid"><div class="field"><label for="book-date">Tədbir tarixi</label><input type="date" id="book-date" min="${new Date().toISOString().slice(0,10)}" value="${esc(booking.date)}"></div><div class="field"><label for="book-time">Başlama saatı</label><input type="time" id="book-time" value="${esc(booking.time)}"></div></div>`;
+if(bookingStep===3)body=`<h3>Qonaqlarınız</h3><div class="wizard-grid"><div class="field"><label for="book-guests">Qonaq sayı (maksimum ${esc(v.capacity)})</label><input type="number" id="book-guests" min="1" max="${esc(v.capacity)}" value="${esc(booking.guests)}"></div><div class="field"><label for="book-event">Tədbir növü</label><select id="book-event">${["Toy","Ad günü","Nişan","Korporativ","Digər"].map(x=>`<option ${booking.event===x?'selected':''}>${x}</option>`).join("")}</select></div></div>`;
+if(bookingStep===4)body=`<h3>Əlaqə məlumatları</h3><div class="form-stack"><div class="field"><label for="book-name">Ad və soyad</label><input id="book-name" value="${esc(booking.name)}" placeholder="Ad Soyad"></div><div class="wizard-grid"><div class="field"><label for="book-email">Email</label><input type="email" id="book-email" value="${esc(booking.email)}" placeholder="ad@example.com"></div><div class="field"><label for="book-phone">Telefon</label><input type="tel" id="book-phone" value="${esc(booking.phone)}" placeholder="+994 50 000 00 00"></div></div></div>`;
+if(bookingStep===5)body=`<h3>Yekun sifariş</h3><div class="list-item split-line"><span>Məkan</span><strong>${esc(v.name)}</strong></div><div class="list-item split-line"><span>Paket</span><strong>${esc(p.name)}</strong></div><div class="list-item split-line"><span>Tarix və saat</span><strong>${esc(booking.date)} · ${esc(booking.time)}</strong></div><div class="list-item split-line"><span>Qonaq sayı</span><strong>${esc(booking.guests)}</strong></div><div class="list-item split-line"><span>Əlaqə</span><strong>${esc(booking.name)}</strong></div><div class="list-item split-line"><strong>Cəm</strong><strong class="price">${pkgPrice(v,booking.package)*booking.guests} ₼</strong></div><h3 style="margin-top:24px">Kart məlumatları</h3><div class="form-stack"><div class="field"><label for="pay-card">Kart nömrəsi</label><input id="pay-card" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="off"></div><div class="wizard-grid"><div class="field"><label for="pay-exp">Bitmə tarixi</label><input id="pay-exp" maxlength="5" placeholder="AA/İİ"></div><div class="field"><label for="pay-cvv">CVV</label><input id="pay-cvv" type="password" maxlength="3" placeholder="***"></div></div><p class="small muted">Demo rejim: kart məlumatları saxlanmır, real ödəniş edilmir.</p></div>`;
+$("step-content").innerHTML=body+`<div class="wizard-actions"><button class="btn btn-ghost" onclick="bookingBack()">${bookingStep?'← Geri':'Məkanlara qayıt'}</button><button class="btn btn-primary" onclick="bookingNext()">${bookingStep===5?'Ödənişi təsdiqlə':'Davam et →'}</button></div>`;icon()}
+function bookingBack(){if(bookingStep===0)navigate("venues");else{bookingStep--;renderBooking()}}
+function bookingNext(){if(bookingStep===2){let d=$("book-date").value,t=$("book-time").value;if(!d||!t||d<new Date().toISOString().slice(0,10))return toast("Gələcək tarix və saat seçin.");booking.date=d;booking.time=t}
+if(bookingStep===3){let n=+$("book-guests").value,v=venues.find(x=>x.id===booking.venue);if(!Number.isInteger(n)||n<1||n>v.capacity)return toast(`Qonaq sayı 1–${v.capacity} arasında olmalıdır.`);booking.guests=n;booking.event=$("book-event").value}
+if(bookingStep===4){booking.name=$("book-name").value.trim();booking.email=$("book-email").value.trim();booking.phone=$("book-phone").value.trim();if(!booking.name||!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(booking.email))||booking.phone.length<7)return toast("Ad, düzgün email və telefon nömrəsini daxil edin.")}
+if(bookingStep===5){const c=($("pay-card").value||"").replace(/\s/g,""),x=$("pay-exp").value.trim(),cv=$("pay-cvv").value.trim();if(!/^\d{16}$/.test(c)||!/^\d{2}\/\d{2}$/.test(x)||!/^\d{3}$/.test(cv))return toast("Kart məlumatlarını düzgün daxil edin.");return openOtp()}bookingStep++;renderBooking()}
+async function openOtp(purpose="booking",email=booking.email){
+ otpPurpose=purpose;otpEmail=email;
+ $("otp-input").value="";$("otp-error").classList.add("hidden");
+ $("otp-eyebrow").textContent=purpose==="login"?"Giriş":purpose==="booking"?"Ödəniş təsdiqi":"Email təsdiqi";
+ $("otp-title").textContent=purpose==="login"?"Daxil olmaq üçün kodu daxil edin":purpose==="booking"?"Ödənişi təsdiqləyin":"Email ünvanınızı təsdiqləyin";
+ $("otp-description").textContent="Email ünvanınıza göndərilən 6 rəqəmli OTP kodunu daxil edin.";
+ $("otp-demo-code").textContent="Təsdiq kodu göndərilir...";
+ $("otp-modal").classList.remove("hidden");
+ try{
+  const r=await authRequest("/api/auth/send-otp",{email,purpose});
+  $("otp-demo-code").textContent=r.devCode?"Test rejimi (email qoşulmayıb): kodunuz "+r.devCode:email+" ünvanına kod göndərildi. Spam qovluğuna da baxın.";
+  $("otp-input").focus();
+ }catch(error){
+  $("otp-demo-code").textContent="Kod göndərilmədi.";
+  $("otp-error").textContent=error.message||"Serverə qoşulmaq mümkün olmadı.";
+  $("otp-error").classList.remove("hidden");
+ }
+}
+$("otp-cancel").onclick=()=>$("otp-modal").classList.add("hidden");
+$("otp-resend").onclick=()=>openOtp(otpPurpose,otpEmail);
+$("otp-confirm").onclick=async e=>{
+ const code=$("otp-input").value.trim();
+ if(!/^\d{6}$/.test(code)){$("otp-error").textContent="6 rəqəmli kodu daxil edin.";$("otp-error").classList.remove("hidden");return;}
+ const btn=e.currentTarget,old=btn.textContent;btn.disabled=true;btn.textContent="Yoxlanılır...";
+ try{
+  const r=await authRequest("/api/auth/verify-otp",{email:otpEmail,code,purpose:otpPurpose});
+  $("otp-modal").classList.add("hidden");
+  if(otpPurpose==="login"){
+   doLogin(r.user,"Daxil olunub");
+  }else if(otpPurpose==="profile"){
+   $("profile-status").textContent=`Təsdiqlənmiş email: ${otpEmail}`;
+   toast("Email ünvanı uğurla təsdiqləndi.");
+  }else{
+   lastOtpToken=r.otpToken;
+   if(await saveRecord("booking",{...booking},btn)){toast("Email təsdiqləndi və rezervasiya saxlanıldı.");renderDashboard();navigate("dashboard");}
+  }
+ }catch(error){
+  $("otp-error").textContent=error.message||"Kod səhvdir.";
+  $("otp-error").classList.remove("hidden");
+ }finally{btn.disabled=false;btn.textContent=old;}
+};
+
+let publicRows=[],publicTried=new Set();
+const rowOf=(type,obj)=>({__backendId:type+"_"+obj.id,record_type:type,payload:JSON.stringify(obj),created_at:obj.createdAt||""});
+function persistLocal(){}
+function notifyRowsChanged(){handler.onDataChanged(backendRecords)}
+
+async function loadAll(){
+ if(!currentUser){backendRecords=[...publicRows];seats={};notifyRowsChanged();return}
+ try{
+  const [b,i,r,st]=await Promise.all([api("GET","/api/bookings/my"),api("GET","/api/invites/my"),api("GET","/api/rsvps/my"),api("GET","/api/seating")]);
+  seats=st.data||{};
+  const rows=[
+   ...b.data.map(x=>rowOf("booking",{...x,package:Math.max(0,packages.findIndex(p=>p.id===x.packageId))})),
+   ...i.data.map(x=>rowOf("invite",x)),
+   ...r.data.map(x=>rowOf("rsvp",x))
+  ];
+  backendRecords=[...rows,...publicRows.filter(p=>!rows.some(q=>q.__backendId===p.__backendId))];
+ }catch(e){toast(e.message)}
+ notifyRowsChanged();
+}
+
+async function fetchPublicInvite(id){
+ if(publicTried.has(id))return;publicTried.add(id);
+ try{
+  const r=await api("GET","/api/invites/"+encodeURIComponent(id)+"/public");
+  const row=rowOf("invite",r.data);
+  publicRows.push(row);
+  backendRecords=[...backendRecords.filter(x=>x.__backendId!==row.__backendId),row];
+  notifyRowsChanged();
+ }catch{toast("Dəvətnamə tapılmadı.")}
+}
+
+async function saveRecord(type,payload,control){
+ const old=control?.textContent;
+ if(control){control.disabled=true;control.textContent="Saxlanır..."}
+ try{
+  let saved=true;
+  if(type==="booking"){
+   await api("POST","/api/bookings",{venue:payload.venue,packageId:packages[payload.package]?.id,date:payload.date,time:payload.time,guests:payload.guests,event:payload.event,name:payload.name,email:payload.email,phone:payload.phone,otpToken:lastOtpToken});
+   lastOtpToken="";
+  }else if(type==="invite"){
+   const r=await api("POST","/api/invites",{bookingId:payload.bookingId?Number(payload.bookingId):null,title:payload.title,host:payload.host,date:payload.date,time:payload.time,venue:payload.venue,message:payload.message,color:payload.color,design:payload.design});
+   saved=r.data;
+  }else if(type==="rsvp"){
+   await api("POST","/api/invites/"+encodeURIComponent(payload.inviteId)+"/rsvp",{answer:payload.answer,names:payload.names});
+  }
+  if(currentUser)await loadAll();
+  return saved;
+ }catch(error){
+  toast(error.message||"Saxlanmanı təsdiqləmək mümkün olmadı.");
+  return false;
+ }finally{
+  if(control){control.disabled=false;control.textContent=old}
+ }
+}
+
+function renderDashboard(){let bs=bookings(),rs=rsvps(),is=invites();$("dashboard-content").innerHTML=`<div class="panel"><h3>Rezervasiyalarım <span class="tag">${bs.length}</span></h3>${bs.length?bs.map(b=>`<div class="list-item"><div class="split-line"><strong>${esc(venues.find(v=>v.id===b.venue)?.name||b.venue)}</strong><span class="tag">Təsdiqlənib</span></div><div class="small muted">${esc(b.date)} · ${esc(b.time)} · ${esc(b.guests)} nəfər · ${esc(packages[b.package]?.name||"Paket")}</div><div class="small muted" translate="no">${esc(b.name)} · ${esc(b.email)}</div></div>`).join(""):'<p class="muted">Hələ rezervasiya yoxdur.</p>'}<button class="btn btn-outline" style="margin-top:18px" onclick="navigate('venues')">Yeni məkan seç</button></div><div class="panel"><h3>Dəvətnamələr və RSVP</h3><p><strong>${is.length}</strong> dəvətnamə · <strong>${rs.filter(r=>r.answer==='yes').length}</strong> iştirak cavabı · <strong>${rs.filter(r=>r.answer==='no').length}</strong> imtina</p><h3 style="margin-top:24px">Qonaq siyahısı</h3>${rs.filter(r=>r.answer==='yes').length?rs.filter(r=>r.answer==='yes').map(r=>`<div class="list-item"><strong translate="no">${esc((r.names||[]).join(", "))}</strong><div class="small muted">${esc(invites().find(i=>i.id===r.inviteId)?.title||"Tədbir")} · ${(r.names||[]).length} nəfər</div></div>`).join(""):'<p class="muted">İştirakını təsdiqləmiş qonaq yoxdur.</p>'}<button class="btn btn-outline" style="margin-top:18px" onclick="navigate('seating')">Məkan planına bax</button></div>`;icon()}
+function renderInviteBookings(){let bs=bookings();$("invite-booking").innerHTML='<option value="">Rezervasiya seçin</option>'+bs.map(b=>`<option value="${esc(b.id)}">${esc(venues.find(v=>v.id===b.venue)?.name||b.venue)} · ${esc(b.date)}</option>`).join("");if(bs.length&&!$("invite-title").value){$("invite-booking").value=bs[0].id;fillInviteBooking()}}
+function fillInviteBooking(){let b=bookings().find(x=>x.id===$("invite-booking").value);if(!b)return;$("invite-date").value=b.date;$("invite-time").value=b.time;$("invite-venue").value=venues.find(v=>v.id===b.venue)?.name||b.venue;$("invite-host").value=b.name;$("invite-title").value=b.event+" gecəsi";updatePreview()}
+$("invite-booking").onchange=fillInviteBooking;
+document.querySelectorAll("#invite-form input:not(#invite-link),#invite-form textarea").forEach(x=>x.addEventListener("input",updatePreview));
+$("design-choices").onclick=e=>{let b=e.target.closest("button[data-design]");if(!b)return;design=b.dataset.design;document.querySelectorAll("#design-choices button").forEach(x=>x.classList.toggle("selected",x===b));updatePreview()};
+function updatePreview(){let box=$("invite-preview");box.className=`invite-preview ${design}`;box.style.backgroundColor=$("invite-color").value;$("preview-title").textContent=$("invite-title").value||"Özəl günümüz";$("preview-message").textContent=$("invite-message").value||"Sizi özəl günümüzə dəvət edirik.";$("preview-date").textContent=($("invite-date").value||"Tarix")+" · "+($("invite-time").value||"Saat");$("preview-venue").textContent=$("invite-venue").value||"Məkan";$("preview-host").textContent=$("invite-host").value||"Sizi gözləyirik"}
+$("invite-form").onsubmit=async e=>{e.preventDefault();if(!$("invite-form").reportValidity())return;let btn=e.submitter,id="i"+Date.now(),invite={id,bookingId:$("invite-booking").value,title:$("invite-title").value.trim(),host:$("invite-host").value.trim(),date:$("invite-date").value,time:$("invite-time").value,venue:$("invite-venue").value.trim(),message:$("invite-message").value.trim(),color:$("invite-color").value,design};const savedInvite=await saveRecord("invite",invite,btn);if(savedInvite){const inv=savedInvite===true?invite:savedInvite;lastSavedInvite=inv;activeInvite=inv;$("invite-link").value=inviteUrl(inv.id);renderSavedInvites();toast("Dəvətnamə saxlandı. Linki paylaşa və qonaq görünüşünü sınaya bilərsiniz.")}};
+function inviteUrl(id){return location.href.split("#")[0]+"#invite="+encodeURIComponent(id)}
+function renderSavedInvites(){let list=invites();$("saved-invites").innerHTML=list.length?list.map(i=>`<div class="list-item split-line"><div><strong translate="no">${esc(i.title)}</strong><div class="small muted">${esc(i.date)} · ${esc(i.venue)}</div></div><button class="btn btn-ghost" onclick="openGuest('${esc(i.id)}')">Aç</button></div>`).join(""):'<p class="muted small">Hələ dəvətnamə yaradılmayıb.</p>';icon()}
+$("copy-link").onclick=()=>{let value=$("invite-link").value;if(!value)return toast("Əvvəlcə dəvətnaməni saxlayın.");$("invite-link").select();try{document.execCommand("copy");toast("Link kopyalandı.")}catch{toast("Linki seçib əl ilə kopyalaya bilərsiniz.")}};
+$("preview-guest").onclick=()=>{let id=lastSavedInvite?.id||invites()[0]?.id;if(!id)return toast("Əvvəlcə dəvətnaməni saxlayın.");openGuest(id)};
+function openGuest(id){activeInvite=invites().find(i=>i.id===id)||lastSavedInvite;if(!activeInvite)return toast("Dəvətnamə tapılmadı.");renderGuest();navigate("guest")}
+function renderGuest(){let i=activeInvite;if(!i)return;$("guest-card").innerHTML=`${currentUser?'<button class="btn btn-ghost" style="margin-bottom:14px" onclick="location.hash=\'\';navigate(\'invitations\')">← Geri</button>':''}<div translate="no" class="invite-preview ${esc(i.design)}" style="background-color:${/^#[0-9a-f]{6}$/i.test(i.color)?i.color:'#f7eee0'}"><div class="eyebrow">Celebrita ilə</div><div style="font-size:32px;color:var(--gold)">✦</div><h2>${esc(i.title)}</h2><p>${esc(i.message)}</p><strong>${esc(i.date)} · ${esc(i.time)}</strong><p>${esc(i.venue)}</p><div class="eyebrow">${esc(i.host)}</div></div><div class="panel" style="margin-top:20px" id="rsvp-panel"><h3>İştirak edəcəksinizmi?</h3><p class="muted small">Cavabınızı seçin və ev sahibinə bildirin.</p><div class="rsvp-choices"><button class="btn btn-primary" onclick="showYes()">İştirak edəcəyəm</button><button class="btn btn-outline" onclick="showNo()">İştirak edə bilməyəcəyəm</button></div><div id="rsvp-form-area"></div></div>`;icon()}
+function showYes(){$("rsvp-form-area").innerHTML=`<div style="margin-top:22px"><h3>İştirak edənlərin ad-soyadı</h3><p class="small muted">Özünüz daxil olmaqla maksimum 5 nəfər əlavə edin.</p><div id="guest-names"></div><button class="btn btn-ghost" onclick="addGuestName()">+ Qonaq əlavə et</button><div id="guest-limit" class="statusline"></div><button id="rsvp-submit" class="btn btn-primary" style="margin-top:18px" onclick="submitRsvp()">İştirakı təsdiqlə</button></div>`;addGuestName();icon()}
+function addGuestName(){let area=$("guest-names"),n=area.children.length;if(n>=5){$("guest-limit").textContent="Maksimum 5 nəfər qeyd edə bilərsiniz.";return}let row=document.createElement("div");row.className="guest-name-row field";row.innerHTML=`<input aria-label="Qonaq ${n+1} ad və soyadı" placeholder="Ad Soyad" maxlength="80"><button aria-label="Qonağı sil" onclick="this.parentElement.remove();updateGuestCount()">×</button>`;area.appendChild(row);updateGuestCount()}
+function updateGuestCount(){let n=$("guest-names").children.length;$("guest-limit").textContent=`${n}/5 nəfər`;}
+async function showNo(){let area=$("rsvp-form-area");area.innerHTML='<p class="notice info">Cavabınız saxlanır...</p>';let ok=await saveRecord("rsvp",{id:"r"+Date.now(),inviteId:activeInvite.id,bookingId:activeInvite.bookingId,answer:"no",names:[]},null);area.innerHTML=ok?'<div class="notice">Cavabınız üçün təşəkkür edirik. Sizi başqa bir gözəl gündə görmək ümidi ilə!</div>':'<div class="notice error">Cavab saxlanmadı. Zəhmət olmasa yenidən cəhd edin.</div>'}
+async function submitRsvp(){let names=[...$("guest-names").querySelectorAll("input")].map(x=>x.value.trim());if(!names.length||names.some(x=>x.split(/\s+/).length<2))return toast("Hər qonaq üçün ad və soyadı daxil edin.");if(names.length>5)return toast("Maksimum 5 nəfər əlavə etmək olar.");let btn=$("rsvp-submit");if(await saveRecord("rsvp",{id:"r"+Date.now(),inviteId:activeInvite.id,bookingId:activeInvite.bookingId,answer:"yes",names},btn)){$("rsvp-form-area").innerHTML='<div class="notice">İştirakınız təsdiqləndi! Adlarınız ev sahibinin qonaq siyahısında görünəcək.</div>';toast("RSVP cavabınız saxlandı.")}}
+function designsFor(id,type){return(planDesigns[id]||planDesigns.grand)[type]}
+const planDesigns={grand:{indoor:["Kristal zal","Ziyafət salonu","Qızıl panorama"],outdoor:["Saray həyəti","Terras düzülüşü"],other:["Konfrans salonu","Lounge mərasimi"]},sahil:{indoor:["Şüşəli veranda","Sahil salonu"],outdoor:["Dənizkənarı bağ","Fənərli çəmənlik","Açıq terras"],other:["Sahil pavilyonu","Festival meydanı"]},mirvari:{indoor:["İnci salonu","Şəhər panoraması","Kameral zal"],outdoor:["Restoran terrası","Yaşıl həyət"],other:["Özəl tədbir otağı","Kokteyl məkanı"]},royal:{indoor:["Royal böyük zal","Güzgülü salon","İpək zal"],outdoor:["Royal bağ","Hovuz ətrafı"],other:["Balo pavilyonu","Mərasim salonu"]},gence:{indoor:["Zirvə zalı","Qonaq salonu"],outdoor:["Bağ terrası","Çəmən düzülüşü"],other:["Mərasim meydanı","Tədbir salonu"]}};
+function defaultPlanType(v){return v.type==="Açıq hava"?"outdoor":"indoor"}
+function openVenuePlan(id){navigate('seating');let v=venues.find(x=>x.id===id)||venues[0];$('seat-booking').value='';$('plan-venue').value=v.id;$('plan-type').value=defaultPlanType(v);$('plan-guests').value=Math.min(booking.guests||50,v.capacity);refreshDesigns()}
+function renderSeating(){let bs=bookings(),sel=$("seat-booking"),prev=sel.value;sel.innerHTML='<option value="">Sərbəst baxış</option>'+bs.map(b=>`<option value="${esc(b.id)}">${esc(venues.find(v=>v.id===b.venue)?.name||b.venue)} · ${esc(b.date)}</option>`).join('');sel.value=bs.some(b=>b.id===prev)?prev:'';$("plan-venue").innerHTML=venues.map(v=>`<option value="${v.id}">${esc(v.name)}</option>`).join('');if(!$("plan-venue").value)$("plan-venue").value=venues[0].id;refreshDesigns()}
+function refreshDesigns(){let v=$("plan-venue").value,type=$("plan-type").value,sel=$("plan-select"),prev=sel.value;sel.innerHTML=designsFor(v,type).map((name,i)=>`<option value="${i}">${esc(name)}</option>`).join('');if([...sel.options].some(o=>o.value===prev))sel.value=prev;renderFloor()}
+function renderFloor(){
+ let v=venues.find(x=>x.id===$("plan-venue").value)||venues[0],type=$("plan-type").value,event=$("plan-event").value,raw=Number($("plan-guests").value),n=Math.max(1,Math.min(v.capacity,Number.isFinite(raw)?Math.floor(raw):1)),size=n<=50?'0–50':n<=100?'51–100':'101+',design=+$("plan-select").value||0,per=type==='other'?8:10,count=Math.ceil(n/per),isWedding=event==='Toy'||event==='Nişan';
+ let archetype=type==='outdoor'?'garden':type==='other'?'expo':v.id==='mirvari'?'restaurant':'palace';
+ let title=designsFor(v.id,type)[design]||designsFor(v.id,type)[0];
+ let zoneCount=count<=5?2:count<=10?3:4,zones=['A','B','C','D'].slice(0,zoneCount);
+ let zoneTables=zones.map(()=>[]);for(let i=0;i<count;i++){let z=i%zoneCount,u=tableUsed(i+1);zoneTables[z].push(`<button type="button" class="plan-table ${u>=per?'full':u>0?'partial':''} ${selTable===i+1?'active':''}" onclick="clickTable(${i+1},${per},'${zones[z]}')" aria-label="Zona ${zones[z]}, masa ${i+1}, ${u}/${per}">${zones[z]} · ${i+1}<span>${u}/${per}</span></button>`)}
+ let zoneHtml=zones.map((z,i)=>`<div class="bp-zone" style="--table-cols:${count>16?2:count<=5?1:archetype==='restaurant'?2:1}"><strong>ZONA ${z}</strong><div class="bp-tables">${zoneTables[i].join('')}</div></div>`).join('');
+ let head=isWedding?'✦ Bəy-gəlin masası':event==='Ad günü'?'✦ Ad günü masası':event==='Korporativ'?'✦ Spiker masası':'✦ Ev sahibi masası';
+ let feature=(cls,label)=>`<div class="bp-feature ${cls}">${label}</div>`;
+ let stage=feature('bp-stage',type==='outdoor'?'🌿 Açıq mərasim səhnəsi':type==='other'?'🎤 Təqdimat platforması':archetype==='restaurant'?'🎤 Kiçik səhnə':'🎤 Əsas səhnə');
+ let service=feature('bp-service',type==='outdoor'?'🍹 Terras barı':type==='other'?'☕ Foyer / servis':'🍸 Bar / servis');
+ let entry=feature('bp-entry',type==='outdoor'?'↳ Bağ yolu / giriş':type==='other'?'↳ Geniş foyer girişi':archetype==='restaurant'?'↳ Küçə girişi':'↳ Zal girişi');
+ let floor=$("floor-plan");floor.className=`floor plan-${type}`;
+ $("plan-heading").textContent=title;$("plan-summary").innerHTML=`<p class="muted small">${esc(v.name)} · ${esc(event)} · ${size} nəfərlik plan</p><div class="list-item split-line"><span>Qonaq sayı</span><strong>${n}</strong></div><div class="list-item split-line"><span>Masa sayı</span><strong>${count}</strong></div><div class="list-item split-line"><span>Ümumi tutum</span><strong>${count*per} nəfər</strong></div><div class="list-item split-line"><span>Masa tutumu</span><strong>${per} nəfər</strong></div><div class="list-item split-line"><span>Zonalar</span><strong>${zones.join(', ')}</strong></div>${raw>v.capacity?`<p class="notice error">${esc(v.name)} maksimum ${v.capacity} nəfər tutur. Plan bu həddə uyğun göstərilir.</p>`:''}<p class="small muted">Boş masa ağ, qismən dolu mavi, tam dolu qırmızı göstərilir.</p>`;
+ floor.innerHTML=`<div class="plan-banner">${type==='outdoor'?'🌿 BAĞ / TERRAS':type==='other'?'✧ GENİŞ TƏDBİR MƏKANI':archetype==='restaurant'?'✦ RESTORAN SALONU':'✦ ŞADLIQ SARAYI'} · ${esc(title)}</div><div class="blueprint ${archetype} ${design===1?'variant-one':design>=2?'variant-two':''}">${zoneHtml}${stage}${feature('bp-head',head)}${feature('bp-dance',type==='other'?'TƏDBİR / RƏQS SAHƏSİ':type==='outdoor'?'AÇIQ RƏQS MEYDANI':'RƏQS MEYDANÇASI')}${service}${entry}</div>`;
+ renderSeatSide();
+}
+let seats={},selGroup=null,selTable=null;
+function saveSeats(){if(!currentUser)return;api("PUT","/api/seating",{planKey:planKey(),map:seats[planKey()]||{}}).catch(e=>toast(e.message))}
+function planKey(){return [$("seat-booking").value||"free",$("plan-venue").value,$("plan-type").value,$("plan-select").value||0].join("|")}
+function seatGroups(){const b=$("seat-booking").value;return rsvps().filter(r=>r.answer==="yes"&&(!b||r.bookingId===b))}
+function guestToken(rsvp,index){return `${rsvp.id}:${index}`}
+function allSeatGuests(){return seatGroups().flatMap(r=>(r.names||[]).map((name,index)=>({token:guestToken(r,index),rsvp:r,name,index,family:(()=>{const i=invites().find(x=>x.id===r.inviteId);return i?(i.host?i.host+" — ":"")+i.title:"Dəvətnamə qonaqları"})()})))}
+function tableGuests(no){const ids=(seats[planKey()]||{})[no]||[];const all=allSeatGuests();return all.filter(g=>ids.includes(g.token)||ids.includes(g.rsvp.id))}
+function tableUsed(no){return tableGuests(no).length}
+function seatedAt(token){const m=seats[planKey()]||{};return Object.keys(m).find(t=>m[t].includes(token)||m[t].some(x=>x===token.split(":")[0]))}
+function clickTable(no,per,zone){selTable=no;const guest=allSeatGuests().find(x=>x.token===selGroup);if(guest){const cur=seatedAt(guest.token);if(String(cur)===String(no))toast("Bu qonaq artıq həmin masadadır.");else{const free=per-tableUsed(no);if(free<1)toast(`Zona ${zone}, masa ${no}: masa doludur.`);else{const m=seats[planKey()]=seats[planKey()]||{};if(cur)m[cur]=m[cur].filter(x=>x!==guest.token&&x!==guest.rsvp.id);(m[no]=m[no]||[]).push(guest.token);saveSeats();selGroup=null}}}renderFloor()}
+function unseat(token){const m=seats[planKey()]||{},t=seatedAt(token);if(t){m[t]=m[t].filter(x=>x!==token&&x!==token.split(":")[0]);saveSeats();renderFloor()}}
+function pickGroup(token){selGroup=selGroup===token?null:token;renderSeatSide()}
+function printSeating(){const v=venues.find(x=>x.id===$("plan-venue").value)||venues[0],b=bookings().find(x=>x.id===$("seat-booking").value),map=seats[planKey()]||{},all=allSeatGuests();let rows='';const max=Math.max(0,...Object.keys(map).map(Number));for(let t=1;t<=max;t++){const gs=tableGuests(t);if(gs.length)rows+=`<section><h2>Masa ${t} <small>(${gs.length} nəfər)</small></h2><ol>${gs.map(g=>`<li>${esc(g.name)} <small>— ${esc(g.family)}</small></li>`).join('')}</ol></section>`}const unassigned=all.filter(g=>!seatedAt(g.token));if(unassigned.length)rows+=`<section><h2>Hələ yerləşdirilməyən qonaqlar (${unassigned.length})</h2><ol>${unassigned.map(g=>`<li>${esc(g.name)} <small>— ${esc(g.family)}</small></li>`).join('')}</ol></section>`;const w=window.open('','_blank');if(!w)return toast('Çap pəncərəsi bloklandı. Brauzerdə pop-up icazəsi verin.');w.document.write(`<!doctype html><html lang="az"><head><meta charset="utf-8"><title>Qonaq oturma siyahısı</title><style>body{font:14px Arial,sans-serif;color:#222;padding:28px}h1{font-size:22px}h2{font-size:17px;border-bottom:1px solid #bbb;padding-bottom:6px}small{color:#666;font-weight:normal}section{break-inside:avoid;margin:18px 0}li{padding:4px 0}@media print{button{display:none}}</style></head><body><h1>Qonaqların masa siyahısı</h1><p>${esc(v.name)} · ${b?esc(b.date)+' · '+esc(b.event):'Tədbir planı'}</p>${rows||'<p>Hələ qonaq yerləşdirilməyib.</p>'}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function renderSeatSide(){const gs=seatGroups(),all=allSeatGuests();let h='<h3 style="font-size:18px;margin-top:18px">Qonaqların fərdi yerləşdirilməsi</h3>';h+='<p class="small muted">Ailə/qonaq qrupu başlığı altında hər şəxsi ayrıca seçin, sonra istədiyiniz masaya toxunun. Eyni ailənin üzvlərini fərqli masalara yerləşdirə bilərsiniz.</p>';h+=gs.length?'<div class="seat-groups">'+gs.map(r=>{const inv=invites().find(i=>i.id===r.inviteId),family=inv?((inv.host?inv.host+' — ':'')+inv.title):'Dəvətnamə qonaqları';return `<div class="list-item"><strong>${esc(family)}</strong><div class="small muted">Bu dəvətnamə ilə gələn ${r.names.length} qonaq</div>${r.names.map((name,index)=>{const token=guestToken(r,index),t=seatedAt(token);return `<button class="option ${selGroup===token?'selected':''}" style="width:100%;margin-top:7px;text-align:left" onclick="pickGroup('${esc(token)}')"><strong translate="no">${esc(name)}</strong><span class="small muted"> · ${t?'Masa '+t:'Yerləşdirilməyib'}</span></button>`}).join('')}</div>`}).join('')+'</div>':'<p class="notice info">İştirak edən qonaq yoxdur. Dəvətnamədən RSVP cavabları gələndə burada görünəcək.</p>';
+if(selTable){const tg=tableGuests(selTable);h+=`<div class="notice info"><strong>Masa ${selTable} · ${tg.length} nəfər</strong><br>${tg.length?tg.map(g=>`<span translate="no">${esc(g.name)}</span> <small>(${esc(g.family)})</small> <button class="btn btn-ghost" style="min-height:28px;padding:3px 7px" onclick="unseat('${esc(g.token)}')">Çıxar</button>`).join('<br>'):'Boşdur.'}</div>`}
+h+='<button class="btn btn-primary" style="margin-top:14px" onclick="printSeating()">PDF / Çap siyahısı</button>';
+$("table-detail").innerHTML=h}
+$("seat-booking").onchange=()=>{selGroup=null;selTable=null;let b=bookings().find(x=>x.id===$("seat-booking").value);if(!b){renderFloor();return}$("plan-venue").value=b.venue;$("plan-type").value=defaultPlanType(venues.find(v=>v.id===b.venue)||venues[0]);$("plan-event").value=b.event;$("plan-guests").value=b.guests;refreshDesigns()};
+$("plan-venue").onchange=()=>{$("plan-type").value=defaultPlanType(venues.find(v=>v.id===$("plan-venue").value));refreshDesigns()};
+$("plan-type").onchange=refreshDesigns;$("plan-event").onchange=renderFloor;$("plan-guests").oninput=renderFloor;$("plan-select").onchange=renderFloor;
+async function renderAdminVenues(){if(currentUser?.role!=="admin")return navigate("home");try{const r=await api("GET","/api/venues");const list=(r.data||[]).map(v=>({...v,images:normalizeImages(v.images,v.name)}));$("admin-venue-list").innerHTML=list.length?list.map(v=>`<div class="list-item split-line"><div><strong>${esc(v.name)}</strong><div class="small muted">${esc(v.region)} · ${esc(v.type)} · ${esc(v.capacity)} nəfər · ${esc(v.price)} ₼</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-outline" onclick="editAdminVenue('${esc(v.id)}')">Dəyiş</button><button class="btn btn-ghost" onclick="deleteAdminVenue('${esc(v.id)}')">Sil</button></div></div>`).join(""):'<p class="muted">Hələ məkan yoxdur.</p>';window.adminVenues=list}catch(e){$("admin-venue-list").textContent=e.message}}
+function resetVenueForm(){$("venue-admin-form").reset();$("admin-venue-id").value="";$("admin-venue-rating").value="0";$("venue-form-title").textContent="Yeni məkan əlavə et"}
+function editAdminVenue(id){const v=(window.adminVenues||[]).find(x=>x.id===id);if(!v)return;$("admin-venue-id").value=v.id;$("admin-venue-name").value=v.name;$("admin-venue-region").value=v.region;$("admin-venue-type").value=v.type;$("admin-venue-price").value=v.price;$("admin-venue-capacity").value=v.capacity;$("admin-venue-rating").value=v.rating;$("admin-venue-desc").value=v.desc||"";$("admin-venue-images").value=normalizeImages(v.images,v.name).map(x=>x.url).join("\n");$("venue-form-title").textContent="Məkanı dəyiş: "+v.name;window.scrollTo({top:0,behavior:"smooth"})}
+async function deleteAdminVenue(id){if(!confirm("Bu məkanı silmək/gizlətmək istədiyinizə əminsiniz?"))return;try{const r=await api("DELETE","/api/venues/"+encodeURIComponent(id));toast(r.message||"Məkan silindi");await loadCatalog();await renderAdminVenues()}catch(e){toast(e.message)}}
+$("venue-admin-form").onsubmit=async e=>{e.preventDefault();const id=$("admin-venue-id").value;const images=$("admin-venue-images").value.split(/\r?\n/).map(x=>x.trim()).filter(isSafeImageUrl).map(url=>({url,alt:$("admin-venue-name").value.trim()||"Məkan şəkli"}));const payload={name:$("admin-venue-name").value.trim(),region:$("admin-venue-region").value.trim(),type:$("admin-venue-type").value.trim(),price:Number($("admin-venue-price").value),capacity:Number($("admin-venue-capacity").value),rating:Number($("admin-venue-rating").value||0),description:$("admin-venue-desc").value,images,isActive:true};try{const r=await api(id?"PUT":"POST",id?"/api/venues/"+encodeURIComponent(id):"/api/venues",payload);toast(r.message||"Məkan yadda saxlanıldı");resetVenueForm();await loadCatalog();await renderAdminVenues()}catch(e){toast(e.message)}};
+$("admin-venue-cancel").onclick=resetVenueForm;
+
+function applyUser(u){
+ currentUser=u;
+ $("auth-forms").classList.toggle("hidden",!!u);$("signed-in-panel").classList.toggle("hidden",!u);
+ if(u){$("profile-status").textContent="Daxil olunub: "+u.email;$("signed-in-panel").querySelector(".notice").textContent="Hesabınıza daxil olmusunuz: "+u.email}
+ else $("profile-status").textContent="Hazırda qonaq görünüşündəsiniz.";
+ const adminNav=$("admin-nav");if(adminNav)adminNav.classList.toggle("hidden",u?.role!=="admin");
+}
+function doLogin(user,label){applyUser(user);$("profile-status").textContent=label+": "+user.email;toast("Daxil oldunuz.");loadAll()}
+$("email-demo").onclick=async()=>{const email=$("profile-email").value.trim().toLowerCase(),password=$("auth-password").value;if(!email||!$("profile-email").checkValidity()||!password)return toast("Email və şifrənizi daxil edin.");try{const r=await authRequest("/api/auth/login",{email,password});doLogin(r.user,"Daxil olundu")}catch(e){toast(e.message)}};
+$("signup-btn").onclick=async()=>{const fullname=$("auth-name").value.trim(),email=$("profile-email").value.trim().toLowerCase(),password=$("auth-password").value;if(fullname.length<2||!$("profile-email").checkValidity()||!password)return toast("Ad, düzgün email və şifrə daxil edin.");if(password.length<8)return toast("Şifrə ən azı 8 simvol olmalıdır.");try{const r=await authRequest("/api/auth/register",{fullname,email,password});doLogin(r.user,"Qeydiyyat tamamlandı")}catch(e){toast(e.message)}};
+$("google-demo").onclick=()=>{location.href=API_BASE_URL+"/api/auth/google"};
+$("forgot-btn").onclick=()=>{$("forgot-email").value=$("profile-email").value;$ ("forgot-message").classList.add("hidden");$("forgot-modal").classList.remove("hidden")};
+$("forgot-close").onclick=()=>$("forgot-modal").classList.add("hidden");
+$("forgot-submit").onclick=async()=>{const email=$("forgot-email").value.trim().toLowerCase();if(!email||!$("forgot-email").checkValidity())return toast("Düzgün email daxil edin.");try{const r=await authRequest("/api/auth/forgot-password",{email});$("forgot-message").textContent=r.message;$("forgot-message").classList.remove("hidden")}catch(e){toast(e.message)}};
+$("reset-submit").onclick=async()=>{const token=new URLSearchParams(location.search).get("resetToken"),password=$("reset-password").value,confirm=$("reset-password-confirm").value;if(password.length<8)return toast("Şifrə ən azı 8 simvol olmalıdır.");if(password!==confirm)return toast("Şifrələr eyni deyil.");try{const r=await authRequest("/api/auth/reset-password",{token,password});$("reset-message").textContent=r.message;$("reset-message").classList.remove("hidden");history.replaceState(null,"",location.pathname+location.hash);setTimeout(()=>$ ("reset-modal").classList.add("hidden"),1800)}catch(e){$("reset-message").textContent=e.message;$("reset-message").classList.remove("hidden")}};
+$("logout-btn").onclick=async()=>{try{await api("POST","/api/auth/logout")}catch{}applyUser(null);backendRecords=[...publicRows];seats={};notifyRowsChanged();toast("Çıxış etdiniz.");navigate("home")};
+async function checkSession(){
+ try{
+  let r;
+  try{r=await api("GET","/api/auth/me")}catch(e){if(e.status===401&&await tryRefresh())r=await api("GET","/api/auth/me");else throw e}
+  applyUser(r.user)
+ }catch{applyUser(null)}
+}
+const handler={onDataChanged(rows){backendRecords=rows;sdkReady=true;renderDashboard();renderSavedInvites();if($("seating").classList.contains("active"))renderSeating();if($("invitations").classList.contains("active"))renderInviteBookings();if(location.hash.startsWith("#invite=")){let id=decodeURIComponent(location.hash.slice(8));let invite=invites().find(i=>i.id===id);if(invite){if(!activeInvite||activeInvite.id!==id)openGuest(id)}else fetchPublicInvite(id)}}};
+async function loadCatalog(){
+ try{
+  const [v,p]=await Promise.all([api("GET","/api/venues"),api("GET","/api/packages")]);
+  if(v.data?.length){
+   venues=v.data.map(x=>({...x,images:normalizeImages(x.images,x.name||"Məkan şəkli")}));
+   selectedVenue=venues.find(x=>x.id===selectedVenue?.id)||venues[0];
+   if(!venues.some(x=>x.id===booking.venue))booking.venue=venues[0].id;
+  }
+  if(p.data?.length){packages=p.data;pkgMult=p.data.map(x=>Number(x.multiplier))}
+  renderVenues();renderDetail();renderBooking();
+ }catch{toast("Məkan siyahısı serverdən alınmadı, ehtiyat məlumat göstərilir.")}
+}
+async function loadPublicConfig(){try{const r=await fetch(API_BASE_URL+"/api/config/public");const c=await r.json();if(c.instagramUrl){const a=$("footer-instagram");a.href=c.instagramUrl;a.classList.remove("hidden")}if(c.phone){const a=$("footer-phone");a.href="tel:"+c.phone.replace(/[^+0-9]/g,"");a.textContent="☎ "+c.phone;a.classList.remove("hidden")}if(c.email){const a=$("footer-email");a.href="mailto:"+c.email;a.textContent="✉ "+c.email;a.classList.remove("hidden")}}catch(e){console.warn("Public contact config yüklənmədi",e)}}
+async function initData(){
+ await Promise.all([loadCatalog(),checkSession(),loadPublicConfig()]);
+ if(new URLSearchParams(location.search).has("resetToken"))$("reset-modal").classList.remove("hidden");
+ if(/[?&]login=google/.test(location.search)){history.replaceState(null,"",location.pathname+location.hash);if(currentUser){toast("Google ilə daxil oldunuz.");navigate("profile")}}
+ else if(/[?&]login=failed/.test(location.search)){history.replaceState(null,"",location.pathname+location.hash);toast("Google ilə giriş alınmadı.")}
+ await loadAll();
+}
+renderVenues();renderDetail();renderBooking();updatePreview();icon();initData();
+
+/* Celebrita multilingual interface: full text translation */
+(()=>{
+ const switcher=document.querySelector('.language-switch');
+ if(!switcher) return;
+ const originals=new WeakMap(), attrOriginals=new WeakMap(), cache=new Map();
+ let current='az', pending=new Set(), running=false, generation=0;
+ const ignored=new Set(['SCRIPT','STYLE','NOSCRIPT','SVG','PATH']);
+ function collect(root=document.body){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let n;
+  while((n=walker.nextNode())){
+   if(!n.nodeValue.trim() || ignored.has(n.parentElement?.tagName) || n.parentElement?.closest('.language-switch') || n.parentElement?.closest('[translate="no"]')) continue;
+   if(!originals.has(n)) originals.set(n,n.nodeValue);
+   pending.add(n);
+  }
+  const els=root.nodeType===1?[root,...root.querySelectorAll('*')]:[...root.querySelectorAll('*')];
+  for(const el of els){
+   if(ignored.has(el.tagName) || el.closest?.('.language-switch') || el.closest?.('[translate="no"]')) continue;
+   const attrs=['placeholder','aria-label','title','alt'];
+   let saved=attrOriginals.get(el);
+   if(!saved){saved={};attrs.forEach(a=>{if(el.hasAttribute(a))saved[a]=el.getAttribute(a)});attrOriginals.set(el,saved)}
+   for(const a of attrs) if(saved[a]) pending.add({el,attr:a,text:saved[a]});
+  }
+  runQueue();
+ }
+ async function translateBatch(items,lang,token){
+  const texts=items.map(x=>typeof x==='object'&&x.el?x.text:originals.get(x));
+  const unique=[...new Set(texts.filter(Boolean))];
+  const missing=unique.filter(t=>!cache.has(lang+'|'+t));
+  if(missing.length){
+   for(let i=0;i<missing.length;i+=4){
+    await Promise.allSettled(missing.slice(i,i+4).map(async t=>{
+     let translated=t;
+     for(let attempt=0;attempt<2;attempt++){
+      try{const res=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=az&tl='+lang+'&dt=t&q='+encodeURIComponent(t));if(!res.ok)throw new Error('Translation service unavailable');const d=await res.json();const value=(d[0]||[]).map(x=>x[0]||'').join('');if(value.trim())translated=value;break}catch(err){if(attempt===1)console.warn('Tərcümə alınmadı:',t,err)}
+     }
+     cache.set(lang+'|'+t,translated);
+    }));
+   }
+  }
+  if(token!==generation)return;
+  items.forEach(item=>{
+   if(typeof item==='object'&&item.el){const translated=cache.get(lang+'|'+item.text)||item.text;if(item.el.getAttribute(item.attr)!==translated)item.el.setAttribute(item.attr,translated)}
+   else {const original=originals.get(item);if(original!==undefined){const translated=cache.get(lang+'|'+original)||original;if(item.nodeValue!==translated)item.nodeValue=translated}}
+  });
+ }
+ async function runQueue(){
+  if(running||current==='az')return;
+  running=true;const token=generation;
+  try{
+   while(pending.size&&token===generation){
+    const items=[...pending].slice(0,40);items.forEach(x=>pending.delete(x));
+    await translateBatch(items,current,token);
+   }
+  }catch(e){
+   if(token===generation) console.warn('Celebrita translation error:',e);
+  }finally{running=false;if(pending.size&&current!=='az')runQueue()}
+ }
+ function setLanguage(lang){
+  if(!['az','ru','en'].includes(lang))return;
+  current=lang;generation++;pending.clear();
+  try{localStorage.setItem('celebrita_language',lang)}catch{}
+  document.documentElement.lang=lang;
+  switcher.querySelectorAll('[data-lang]').forEach(b=>{
+   const active=b.dataset.lang===lang;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));
+  });
+  if(lang==='az'){
+   document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT).nextNode();
+   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+   while((n=walker.nextNode()))if(originals.has(n))n.nodeValue=originals.get(n);
+   document.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(el=>{
+    const saved=attrOriginals.get(el);if(saved)Object.keys(saved).forEach(a=>el.setAttribute(a,saved[a]));
+   });
+   return;
+  }
+  collect(document.body);
+ }
+ switcher.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
+ const observer=new MutationObserver(records=>{
+  if(current==='az')return;
+  records.forEach(r=>{
+   if(r.type==='childList')r.addedNodes.forEach(n=>{if(n.nodeType===1)collect(n);else if(n.nodeType===3&&n.nodeValue.trim()){if(!originals.has(n))originals.set(n,n.nodeValue);pending.add(n)}});
+   else if(r.type==='characterData'&&r.target.nodeValue.trim()){
+    const n=r.target;if(!originals.has(n))originals.set(n,n.nodeValue);pending.add(n);
+   }
+  });
+  runQueue();
+ });
+ observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+ let saved='az';try{saved=localStorage.getItem('celebrita_language')||'az'}catch{}
+ setLanguage(['az','ru','en'].includes(saved)?saved:'az');
+})();
+
+</script>
+ </body>
+</html>
