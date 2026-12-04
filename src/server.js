@@ -63,7 +63,6 @@ app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.get("/api/config/public", (req, res) =>
   res.json({
     instagramUrl: process.env.INSTAGRAM_URL || "",
-    phone: process.env.CONTACT_PHONE || "",
     email: process.env.CONTACT_EMAIL || "",
   })
 );
