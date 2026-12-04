@@ -1,29 +1,32 @@
-const isEmailConfigured = () => Boolean(process.env.RESEND_API_KEY);
+const isEmailConfigured = () => Boolean(process.env.BREVO_API_KEY);
 
 const sendEmail = async (to, subject, html) => {
-  if (!process.env.RESEND_API_KEY) {
-    throw new Error("RESEND_API_KEY is not configured");
+  if (!process.env.BREVO_API_KEY) {
+    throw new Error("BREVO_API_KEY is not configured");
   }
 
-  const from = process.env.EMAIL_FROM || "Celebrita <onboarding@resend.dev>";
+  const senderEmail = process.env.EMAIL_FROM || "babdullazade1@std.beu.edu.az";
 
-  const response = await fetch("https://api.resend.com/emails", {
+  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      "api-key": process.env.BREVO_API_KEY,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from,
-      to,
+      sender: {
+        name: "Celebrita",
+        email: senderEmail,
+      },
+      to: [{ email: to }],
       subject,
-      html,
+      htmlContent: html,
     }),
   });
 
   if (!response.ok) {
     const errorText = await response.text();
-    throw new Error(`Resend API error (${response.status}): ${errorText}`);
+    throw new Error(`Brevo API error (${response.status}): ${errorText}`);
   }
 };
 
