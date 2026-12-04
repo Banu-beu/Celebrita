@@ -5,11 +5,7 @@ const sendEmail = async (to, subject, html) => {
     throw new Error("RESEND_API_KEY is not configured");
   }
 
-  const from =
-    process.env.EMAIL_FROM ||
-    (process.env.EMAIL_USER
-      ? `Celebrita <${process.env.EMAIL_USER}>`
-      : "Celebrita <onboarding@resend.dev>");
+  const from = process.env.EMAIL_FROM || "Celebrita <onboarding@resend.dev>";
 
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",

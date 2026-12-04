@@ -65,8 +65,13 @@
     .profile-auth-tabs{display:flex;gap:8px;padding:5px;background:#f5f1e8;border-radius:12px;margin:18px 0}
     .profile-auth-tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:12px;font-weight:700;color:#667486}
     .profile-auth-tabs button.active{background:#fff;color:var(--navy);box-shadow:0 3px 12px rgba(24,45,83,.09)}
-    .profile-intro{background:linear-gradient(135deg,#1f3f8f,#294f9d);color:#fff;border-radius:18px;padding:25px;margin-bottom:18px}
-    .profile-intro p{color:#e1e8f5;margin-bottom:0}
+
+    /* Updated venue search and reset controls */
+    .search-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .search-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:14px}
+    @media(max-width:800px){.search-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.search-grid{grid-template-columns:1fr}.search-actions .btn{flex:1}}
+
     .footer{border-top:4px solid #c6a15b}.footer-grid{display:flex;justify-content:space-between;gap:28px;align-items:flex-start;flex-wrap:wrap}
     .footer-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
     .footer-contact .social-link{padding:9px 13px;border:1px solid rgba(232,201,135,.35);border-radius:9px}
@@ -100,7 +105,7 @@
        layiq bir məkan.</h1>
       <p>Toy, ad günü və həyatın bütün gözəl anları üçün məkanları kəşf edin, planlayın və sevdiklərinizi bir araya gətirin.</p>
       <div class="hero-actions">
-       <button class="btn btn-primary" onclick="document.getElementById('search-name').focus();document.getElementById('search-box').scrollIntoView({behavior:'smooth'})">Məkan axtar <i data-lucide="arrow-right"></i></button><button class="btn btn-light" onclick="navigate('dashboard')">İdarə panelinə bax</button>
+       <button class="btn btn-primary" onclick="document.getElementById('search-region').focus();document.getElementById('search-box').scrollIntoView({behavior:'smooth'})">Məkan axtar <i data-lucide="arrow-right"></i></button><button class="btn btn-light" onclick="navigate('dashboard')">İdarə panelinə bax</button>
       </div>
      </div>
     </div>
@@ -108,27 +113,16 @@
      <div class="search-panel">
       <div class="search-grid">
        <div class="field">
-        <label for="search-name">Məkan adı</label><input id="search-name" placeholder="Məsələn, Grand Palace">
-       </div>
-       <div class="field">
         <label for="search-event">Tədbir növü</label><select id="search-event"><option value="">Bütün tədbirlər</option><option>Toy</option><option>Ad günü</option><option>Nişan</option><option>Korporativ</option><option>Digər</option></select>
        </div>
        <div class="field">
-        <label for="search-region">Region</label><select id="search-region"><option value="">Bütün regionlar</option><option>Bakı</option><option>Abşeron</option><option>Bölgə</option></select>
+        <label for="search-region">Region</label><select id="search-region"><option value="">Bütün regionlar</option><option value="Bakı">Bakı</option><option value="Abşeron">Abşeron</option><option value="Bölgə">Digər bölgələr</option></select>
        </div>
        <div class="field">
         <label for="search-price">Maks. qiymət / nəfər</label><select id="search-price"><option value="">İstənilən qiymət</option><option value="80">80 ₼-dək</option><option value="120">120 ₼-dək</option><option value="180">180 ₼-dək</option><option value="300">300 ₼-dək</option></select>
        </div>
-      </div>
-      <div class="search-grid second">
        <div class="field">
         <label for="search-guests">Qonaq sayı</label><input id="search-guests" type="number" min="1" placeholder="Neçə nəfər?">
-       </div>
-       <div class="field">
-        <label for="search-date">Tarix</label><input id="search-date" type="date">
-       </div>
-       <div class="field">
-        <label for="search-time">Saat</label><input id="search-time" type="time">
        </div>
        <div class="field">
         <label for="search-type">Məkan növü</label><select id="search-type"><option value="">Hamısı</option><option>Şadlıq sarayı</option><option>Restoran</option><option>Açıq hava</option></select>
@@ -136,7 +130,10 @@
        <div class="field">
         <label for="search-rating">Minimum reytinq</label><select id="search-rating"><option value="">Hamısı</option><option value="4.5">4.5 ★ və yuxarı</option><option value="4">4.0 ★ və yuxarı</option><option value="3.5">3.5 ★ və yuxarı</option></select>
        </div>
-       <button class="btn btn-dark" id="search-button"><i data-lucide="search"></i> Məkan axtar</button>
+      </div>
+      <div class="search-actions">
+       <button class="btn btn-outline" id="search-reset" type="button">Filteri sıfırla</button>
+       <button class="btn btn-dark" id="search-button" type="button"><i data-lucide="search"></i> Məkanları axtar</button>
       </div>
      </div>
     </div>
@@ -158,16 +155,21 @@
    <section id="venues" class="view page-pad">
     <div class="shell">
      <div class="page-title">
-      <div class="eyebrow">Məkan kataloqu</div>
-      <h2>Öz məkanınızı kəşf edin</h2>
-      <p class="muted" id="results-caption">Seçilmiş məkanlar</p>
+      <div class="section-head" style="align-items:center">
+       <div>
+        <div class="eyebrow">Məkan kataloqu</div>
+        <h2>Öz məkanınızı kəşf edin</h2>
+        <p class="muted" id="results-caption">Bütün məkanlar</p>
+       </div>
+       <button class="btn btn-outline" type="button" onclick="showAllVenues()">Bütün məkanları göstər</button>
+      </div>
      </div>
      <div id="venue-results" class="venue-grid"></div>
     </div>
    </section>
    <section id="detail" class="view page-pad">
     <div class="shell">
-     <button class="btn btn-ghost" onclick="navigate('venues')">← Məkanlara qayıt</button>
+     <button class="btn btn-ghost" onclick="showAllVenues()">← Bütün məkanlara qayıt</button>
      <div id="detail-content" style="margin-top:25px"></div>
     </div>
    </section>
@@ -304,7 +306,6 @@
     <div class="shell" style="max-width:700px">
      <div class="eyebrow">Şəxsi kabinet</div>
      <h2>Hesabınıza xoş gəlmisiniz</h2>
-     <div class="profile-intro"><h3 style="color:#fff;margin-bottom:7px">Özəl gününüzü birlikdə planlayaq</h3><p>Rezervasiyalarınızı və dəvətnamələrinizi bir hesabdan idarə edin.</p></div>
      <div class="panel">
       <div id="auth-forms">
        <div class="profile-auth-tabs" role="tablist" aria-label="Hesab əməliyyatı"><button type="button" id="login-tab" class="active" aria-selected="true">Daxil ol</button><button type="button" id="signup-tab" aria-selected="false">Qeydiyyat</button></div>
@@ -325,7 +326,7 @@
    <div class="shell">
     <div class="footer-grid">
      <div><span class="brand">Celebrita<span>✦</span></span><p>Özəl anlar, unudulmaz məkanlar.</p><span class="small">Tədbiriniz üçün doğru məkan, bir addımda.</span></div>
-     <div><strong style="color:#fff">Bizimlə əlaqə</strong><div class="footer-links footer-contact"><a id="footer-instagram" class="social-link hidden" href="#" target="_blank" rel="noopener noreferrer" aria-label="Celebrita Instagram">◎ Instagram</a><a id="footer-email" class="social-link" href="mailto:celebritaevent@gmail.com">✉ celebritaevent@gmail.com</a></div></div>
+     <div><strong style="color:#fff">Bizimlə əlaqə</strong><div class="footer-links footer-contact"><a id="footer-instagram" class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Celebrita Instagram">◎ Instagram</a><a id="footer-email" class="social-link" href="mailto:celebritaevent@gmail.com">✉ celebritaevent@gmail.com</a></div></div>
     </div>
     <div style="border-top:1px solid rgba(255,255,255,.14);margin-top:26px;padding-top:17px"><span class="small">© <span id="footer-year">2026</span> Celebrita. Bütün hüquqlar qorunur.</span></div>
    </div>
@@ -455,7 +456,15 @@ const data=(type)=>backendRecords.filter(r=>r.record_type===type).map(r=>{try{re
 const bookings=()=>data("booking"), invites=()=>data("invite"), rsvps=()=>data("rsvp");
 function icon(){if(window.lucide)lucide.createIcons()}
 function toast(text){$("toast").textContent=text;$("toast").classList.remove("hidden");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),4300)}
-function navigate(view){document.body.classList.toggle("guest-mode",view==="guest");document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===view));document.querySelectorAll(".nav [data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===view));$("main-nav").classList.remove("open");if(view==="dashboard")renderDashboard();if(view==="invitations"){renderInviteBookings();renderSavedInvites()}if(view==="seating")renderSeating();if(view==="admin")renderAdminVenues();window.scrollTo({top:0,behavior:"smooth"});icon()}
+function resetVenueFilters(){
+ ["search-event","search-region","search-price","search-type","search-rating"].forEach(id=>{const el=$(id);if(el)el.value=""});
+ const guests=$("search-guests");if(guests)guests.value="";
+}
+function showAllVenues(){resetVenueFilters();renderVenues(venues);navigate("venues",true)}
+function navigate(view,preserveVenueResults=false){
+ if(view==="venues"&&!preserveVenueResults){resetVenueFilters();renderVenues(venues)}
+ document.body.classList.toggle("guest-mode",view==="guest");document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===view));document.querySelectorAll(".nav [data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===view));$("main-nav").classList.remove("open");if(view==="dashboard")renderDashboard();if(view==="invitations"){renderInviteBookings();renderSavedInvites()}if(view==="seating")renderSeating();if(view==="admin")renderAdminVenues();window.scrollTo({top:0,behavior:"smooth"});icon()
+}
 document.querySelectorAll(".nav [data-view]").forEach(b=>b.onclick=()=>navigate(b.dataset.view));
 $("menu-toggle").onclick=()=>$("main-nav").classList.toggle("open");
 function venueCard(v,i){
@@ -465,11 +474,16 @@ function venueCard(v,i){
 }
 function renderVenues(list=venues){
  $("home-venues").innerHTML=venues.slice(0,3).map((v,i)=>venueCard(v,i)).join("");
- $("venue-results").innerHTML=list.length?list.map((v,i)=>venueCard(v,i)).join(""):'<div class="panel">Bu filterlərə uyğun məkan tapılmadı. Seçimləri dəyişib yenidən axtarın.</div>';
- $("results-caption").textContent=`${list.length} məkan göstərilir`;
+ $("venue-results").innerHTML=list.length?list.map((v,i)=>venueCard(v,i)).join(""):'<div class="panel">Bu filterlərə uyğun məkan tapılmadı. <button class="btn btn-outline" type="button" style="margin-top:12px" onclick="showAllVenues()">Bütün məkanları göstər</button></div>';
+ $("results-caption").textContent=list.length===venues.length?`Bütün məkanlar · ${list.length} məkan`:`${list.length} məkan tapıldı`;
  icon()
 }
-$("search-button").onclick=()=>{let q=$("search-name").value.trim().toLocaleLowerCase("az"),event=$("search-event").value,region=$("search-region").value,max=+$("search-price").value,guests=+$("search-guests").value,type=$("search-type").value,minRating=+$("search-rating").value,date=$("search-date").value,time=$("search-time").value;let list=venues.filter(v=>(!q||v.name.toLocaleLowerCase("az").includes(q))&&(!event||v.events.includes(event))&&(!region||v.region===region)&&(!max||v.price<=max)&&(!guests||v.capacity>=guests)&&(!type||v.type===type)&&(!minRating||Number(v.rating)>=minRating));renderVenues(list);navigate("venues");if(date||time)toast("Tarix və saat rezervasiya mərhələsinə ötürüldü.");booking.date=date||booking.date;booking.time=time||booking.time;booking.guests=guests||booking.guests;booking.event=event||booking.event};
+$("search-button").onclick=()=>{
+ const event=$("search-event").value,region=$("search-region").value,max=Number($("search-price").value||0),guests=Number($("search-guests").value||0),type=$("search-type").value,minRating=Number($("search-rating").value||0);
+ const list=venues.filter(v=>(!event||(v.events||[]).includes(event))&&(!region||v.region===region)&&(!max||Number(v.price)<=max)&&(!guests||Number(v.capacity)>=guests)&&(!type||v.type===type)&&(!minRating||Number(v.rating)>=minRating));
+ renderVenues(list);navigate("venues",true);booking.guests=guests||booking.guests;booking.event=event||booking.event;
+};
+$("search-reset").onclick=showAllVenues;
 function openVenue(id){selectedVenue=venues.find(v=>v.id===id)||venues[0];galleryIndex=0;renderDetail();navigate("detail")}
 function renderDetail(){
  let v=selectedVenue||venues[0];
