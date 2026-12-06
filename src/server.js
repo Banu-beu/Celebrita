@@ -4,7 +4,7 @@ const path = require("path");
 const express = require("express");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
-const { Op } = require("sequelize");
+const { Op, DataTypes } = require("sequelize");
 
 // ---- .env yoxlaması ----
 ["JWT_SECRET", "JWT_REFRESH_SECRET"].forEach((key) => {
@@ -39,7 +39,10 @@ const app = express();
 // Nginx / hosting arxasında işləyirsə .env-ə TRUST_PROXY=true yazın (düzgün IP üçün)
 if (process.env.TRUST_PROXY === "true") app.set("trust proxy", 1);
 
-const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:3000").split(",").map((s) => s.trim());
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:3000")
+  .split(",")
+  .map((s) => s.trim());
+
 app.use(
   cors({
     origin: (origin, cb) => cb(null, !origin || allowedOrigins.includes(origin)),
@@ -47,11 +50,13 @@ app.use(
   })
 );
 app.use(express.json({ limit: "100kb" }));
+
 // Express 5-də body boş gələndə req.body undefined olur, buna görə boş obyekt veririk
 app.use((req, res, next) => {
   if (req.body === undefined) req.body = {};
   next();
 });
+
 app.use(cookieParser());
 app.use(passport.initialize());
 
@@ -81,19 +86,20 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
 
-const start = async () => {
+const initDatabaseAndSeed = async () => {
   try {
     await connectDatabase();
-    await sequelize.sync(); // olmayan cədvəlləri yaradır
+    await sequelize.sync();
+
     // Mövcud users cədvəlinə parol sahəsini təhlükəsiz əlavə et
     const userColumns = await sequelize.getQueryInterface().describeTable("users");
     if (!userColumns.passwordHash) {
-      const { DataTypes } = require("sequelize");
       await sequelize.getQueryInterface().addColumn("users", "passwordHash", {
         type: DataTypes.STRING(200),
         allowNull: true,
       });
     }
+
     await seedIfEmpty();
 
     // Vaxtı keçmiş OTP-ləri saatda bir təmizləyirik
@@ -102,12 +108,16 @@ const start = async () => {
         where: { expiresAt: { [Op.lt]: new Date(Date.now() - 24 * 60 * 60 * 1000) } },
       }).catch(() => {});
     }, 60 * 60 * 1000).unref();
-
-    app.listen(PORT, () => console.log(`Celebrita server işləyir: http://localhost:${PORT}`));
   } catch (err) {
-    console.error("Server başlamadı:", err);
-    process.exit(1);
+    console.error("Başlanğıc baza/seed əməliyyatında xəta:", err);
   }
+};
+
+const start = () => {
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Celebrita server işləyir: http://localhost:${PORT}`);
+    initDatabaseAndSeed();
+  });
 };
 
 if (require.main === module) start();
