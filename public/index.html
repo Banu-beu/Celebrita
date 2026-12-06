@@ -1064,7 +1064,6 @@ function openFooterMailBox(){
  setTimeout(()=>$("mail-sender-name")?.focus(),180);
 }
 
-$("footer-mail-trigger").onclick=openFooterMailBox;
 $("footer-mail-close").onclick=()=>{
  $("footer-mail-box").classList.add("hidden");
  $("footer-mail-trigger").setAttribute("aria-expanded","false");
