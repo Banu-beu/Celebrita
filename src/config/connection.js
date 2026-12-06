@@ -1,5 +1,15 @@
+const fs = require("fs");
 const { Sequelize } = require("sequelize");
 const mysql = require("mysql2/promise");
+
+// Aiven kimi bulud MySQL üçün .env-də DB_SSL=true yazın
+// (istəsəniz DB_SSL_CA=C:\\yol\\ca.pem ilə sertifikat faylını da göstərə bilərsiniz)
+const ssl =
+  process.env.DB_SSL === "true"
+    ? process.env.DB_SSL_CA
+      ? { ca: fs.readFileSync(process.env.DB_SSL_CA, "utf8") }
+      : { rejectUnauthorized: false }
+    : undefined;
 
 const db = {
   host: process.env.DB_HOST || "localhost",
@@ -14,6 +24,7 @@ const sequelize = new Sequelize(db.database, db.user, db.password, {
   port: db.port,
   dialect: "mysql",
   logging: false,
+  dialectOptions: ssl ? { ssl } : {},
   // utf8mb4: ə, ı, ş, ç, ğ, ö, ü və emoji düzgün saxlansın
   define: { timestamps: true, charset: "utf8mb4", collate: "utf8mb4_unicode_ci" },
 });
@@ -28,6 +39,7 @@ const connectDatabase = async () => {
     port: db.port,
     user: db.user,
     password: db.password,
+    ssl,
   });
   await conn.query(
     `CREATE DATABASE IF NOT EXISTS \`${db.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
