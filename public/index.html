@@ -82,14 +82,10 @@
     .review-item{padding:12px 0;border-bottom:1px solid var(--line)}
     .review-item:last-child{border-bottom:0}
 
-    /* Footer + Mail composer */
+    /* Footer */
     .footer{border-top:4px solid #c6a15b}.footer-grid{display:flex;justify-content:space-between;gap:28px;align-items:flex-start;flex-wrap:wrap}
     .footer-links{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
     .footer-contact .social-link{padding:9px 13px;border:1px solid rgba(232,201,135,.35);border-radius:9px;margin:0}
-    .footer-mail-box{margin-top:24px;background:rgba(255,255,255,.06);border:1px solid rgba(232,201,135,.32);border-radius:14px;padding:18px}
-    .footer-mail-box .field label{color:#e8c987}
-    .footer-mail-box .field input,.footer-mail-box .field textarea{background:#fff;color:var(--ink)}
-    .footer-mail-box .field textarea{min-height:84px}
     .detail-side{box-shadow:0 16px 36px rgba(22,39,57,.08)}
     @media(max-width:700px){.footer-grid{display:block}.footer-links{margin-top:14px}}
 
@@ -355,39 +351,9 @@
       <div class="footer-links footer-contact">
        <a id="footer-instagram" class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Celebrita Instagram">◎ Instagram</a>
        <a id="footer-facebook" class="social-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Celebrita Facebook">f Facebook</a>
-<span class="social-link" style="cursor:default">✉ celebritaevent@gmail.com</span>      </div>
+       <span id="footer-mail" class="social-link" style="cursor:default">✉ celebritaevent@gmail.com</span>
+      </div>
      </div>
-    </div>
-
-    <div id="footer-mail-box" class="footer-mail-box hidden" aria-label="Mail göndərmə bölməsi">
-     <div class="split-line" style="margin-bottom:10px">
-      <strong style="color:#fff">Bizə mail yazın (celebritaevent@gmail.com)</strong>
-      <button type="button" id="footer-mail-close" class="btn btn-ghost" style="min-height:34px;padding:6px 12px">Bağla</button>
-     </div>
-     <form id="footer-mail-form" class="form-stack">
-      <div class="wizard-grid">
-       <div class="field">
-        <label for="mail-sender-name">Adınız</label>
-        <input id="mail-sender-name" required placeholder="Ad Soyad">
-       </div>
-       <div class="field">
-        <label for="mail-sender-email">Email ünvanınız</label>
-        <input id="mail-sender-email" type="email" required placeholder="ad@example.com">
-       </div>
-      </div>
-      <div class="field">
-       <label for="mail-subject">Mövzu</label>
-       <input id="mail-subject" required placeholder="Tədbir / sorğu mövzusu">
-      </div>
-      <div class="field">
-       <label for="mail-message">Mesajınız</label>
-       <textarea id="mail-message" required placeholder="Yazmaq istədiyiniz mətni bura daxil edin..."></textarea>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-       <button type="submit" id="mail-send-btn" class="btn btn-primary">Göndər</button>
-       <span id="mail-status" class="small" style="color:#e8c987"></span>
-      </div>
-     </form>
     </div>
 
     <div style="border-top:1px solid rgba(255,255,255,.14);margin-top:26px;padding-top:17px"><span class="small">© <span id="footer-year">2026</span> Celebrita. Bütün hüquqlar qorunur.</span></div>
@@ -543,6 +509,7 @@ function toast(text){$("toast").textContent=text;$("toast").classList.remove("hi
 
 // ===== 5-STAR VENUE RATING (venue_ratings) =====
 let localRatingsByVenue={};
+let serverRatingsByVenue={};
 let draftScore=0;
 let hoverScore=0;
 
@@ -558,14 +525,35 @@ function saveLocalRatings(){
 }
 
 function getVenueRatingItems(venueId){
- const list=localRatingsByVenue[String(venueId)]||[];
- return Array.isArray(list)?list:[];
+ const key=String(venueId);
+ const fromServer=Array.isArray(serverRatingsByVenue[key])?serverRatingsByVenue[key]:[];
+ const fromLocal=Array.isArray(localRatingsByVenue[key])?localRatingsByVenue[key]:[];
+
+ if(fromServer.length){
+  const merged=[...fromServer];
+  fromLocal.forEach(loc=>{
+   const exists=merged.some(srv=>
+    String(srv.userId||"")===String(loc.userId||"") &&
+    String(srv.comment||"").trim()===String(loc.comment||"").trim() &&
+    Number(srv.score)===Number(loc.score)
+   );
+   if(!exists)merged.push(loc);
+  });
+  return merged;
+ }
+ return fromLocal;
 }
 
 function getDisplayRating(venue){
- const items=getVenueRatingItems(venue.id);
- if(items.length){
-  const avg=items.reduce((acc,x)=>acc+Number(x.score||0),0)/items.length;
+ const key=String(venue.id);
+ const serverList=Array.isArray(serverRatingsByVenue[key])?serverRatingsByVenue[key]:[];
+ if(serverList.length){
+  const avg=serverList.reduce((acc,x)=>acc+Number(x.score||0),0)/serverList.length;
+  return avg.toFixed(1);
+ }
+ const localList=Array.isArray(localRatingsByVenue[key])?localRatingsByVenue[key]:[];
+ if(localList.length){
+  const avg=localList.reduce((acc,x)=>acc+Number(x.score||0),0)/localList.length;
   return avg.toFixed(1);
  }
  return String(venue.rating||"0.0");
@@ -577,6 +565,34 @@ function applyRatingToVenueState(venueId,newAvg){
  if(selectedVenue&&String(selectedVenue.id)===String(venueId)){
   selectedVenue={...selectedVenue,rating:avgText};
  }
+}
+
+async function fetchVenueRatingsFromServer(venueId){
+ const key=String(venueId);
+ try{
+  const res=await api("GET","/api/venues/"+encodeURIComponent(venueId)+"/ratings");
+  const payload=res?.data||res||{};
+  const rawItems=Array.isArray(payload.items)?payload.items:(Array.isArray(res?.items)?res.items:[]);
+  serverRatingsByVenue[key]=rawItems.map((item,idx)=>({
+   id:item.id||`srv_${key}_${idx}`,
+   venueId:key,
+   userId:item.userId??null,
+   userName:item.userName||item.user||"İstifadəçi",
+   score:Number(item.score)||0,
+   comment:item.comment||"",
+   createdAt:item.createdAt||""
+  }));
+  if(payload.averageRating!=null){
+   applyRatingToVenueState(venueId,payload.averageRating);
+  }else if(serverRatingsByVenue[key].length){
+   const avg=serverRatingsByVenue[key].reduce((s,x)=>s+Number(x.score||0),0)/serverRatingsByVenue[key].length;
+   applyRatingToVenueState(venueId,avg);
+  }
+  renderVenues();
+  if(selectedVenue&&String(selectedVenue.id)===key){
+   renderDetail(false);
+  }
+ }catch{}
 }
 
 function renderStarButtons(){
@@ -629,7 +645,7 @@ function bindRatingControls(venue){
     id:"rt_"+Date.now(),
     venueId:venue.id,
     userId:currentUser?.id||null,
-    userName:currentUser?.name||currentUser?.fullname||currentUser?.email||"İstifadəçi",
+    userName:currentUser?.fullname||currentUser?.name||currentUser?.email||"İstifadəçi",
     score:draftScore,
     comment,
     createdAt:new Date().toISOString()
@@ -648,28 +664,29 @@ function bindRatingControls(venue){
     if(res?.data?.averageRating!=null)serverAvg=res.data.averageRating;
     else if(res?.averageRating!=null)serverAvg=res.averageRating;
    }catch(err){
-    // Backend endpoint hələ mövcud deyilsə, yerli yaddaşda da saxlayırıq ki, istifadəçi itirməsin
-    if(err.status===404||err.status===405||err.status===401){
-     serverSaved=false;
-    }else{
+    if(err.status!==404&&err.status!==405&&err.status!==401){
      toast(err.message||"Reytinq göndərilərkən xəta baş verdi.");
     }
    }
 
-   const existing=getVenueRatingItems(venue.id);
+   const existing=localRatingsByVenue[String(venue.id)]||[];
    const filtered=currentUser?.id
     ?existing.filter(x=>String(x.userId)!==String(currentUser.id))
     :existing;
    localRatingsByVenue[String(venue.id)]=[entry,...filtered];
    saveLocalRatings();
 
-   const avgToUse=serverAvg!=null
-    ?serverAvg
-    :(localRatingsByVenue[String(venue.id)].reduce((s,x)=>s+Number(x.score||0),0)/localRatingsByVenue[String(venue.id)].length);
+   if(serverSaved){
+    await fetchVenueRatingsFromServer(venue.id);
+   }else{
+    const avgToUse=serverAvg!=null
+     ?serverAvg
+     :(getVenueRatingItems(venue.id).reduce((s,x)=>s+Number(x.score||0),0)/Math.max(1,getVenueRatingItems(venue.id).length));
+    applyRatingToVenueState(venue.id,avgToUse);
+    renderVenues();
+    renderDetail(false);
+   }
 
-   applyRatingToVenueState(venue.id,avgToUse);
-   renderVenues();
-   renderDetail();
    toast(serverSaved?"Reytinqiniz bazaya (venue_ratings) əlavə edildi!":"Reytinqiniz qeyd edildi!");
    submitBtn.disabled=false;
    submitBtn.textContent=oldText;
@@ -728,11 +745,11 @@ function openVenue(id){
  const savedItems=getVenueRatingItems(selectedVenue.id);
  draftScore=savedItems[0]?.score?Number(savedItems[0].score):0;
  hoverScore=0;
- renderDetail();
+ renderDetail(true);
  navigate("detail");
 }
 
-function renderDetail(){
+function renderDetail(shouldFetch=true){
  let v=selectedVenue||venues[0];
  const imgs=normalizeImages(v.images,v.name||"Məkan şəkli");
  if(galleryIndex>=imgs.length)galleryIndex=0;
@@ -752,7 +769,7 @@ function renderDetail(){
   <div class="detail-layout">
    <div>
     <img id="detail-main-image" class="gallery-main" src="${esc(p.url)}" alt="${esc(p.alt)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(photoItems[0].url)}'">
-    <div class="thumbs">${imgs.map((im,i)=>`<button type="button" class="thumb ${i===galleryIndex?'selected':''}" onclick="galleryIndex=${i};renderDetail()" aria-label="Şəkil ${i+1}"><img id="detail-thumb-${i}" src="${esc(im.url)}" alt="${esc(im.alt)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(photoItems[0].url)}'"></button>`).join("")}</div>
+    <div class="thumbs">${imgs.map((im,i)=>`<button type="button" class="thumb ${i===galleryIndex?'selected':''}" onclick="galleryIndex=${i};renderDetail(false)" aria-label="Şəkil ${i+1}"><img id="detail-thumb-${i}" src="${esc(im.url)}" alt="${esc(im.alt)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(photoItems[0].url)}'"></button>`).join("")}</div>
 
     <div class="panel" style="margin-top:22px">
      <h3>Məkan haqqında</h3>
@@ -795,7 +812,10 @@ function renderDetail(){
    </aside>
   </div>`;
  bindRatingControls(v);
- icon()
+ icon();
+ if(shouldFetch&&v?.id){
+  fetchVenueRatingsFromServer(v.id);
+ }
 }
 
 function startBooking(id){if(!currentUser){toast("Rezervasiya üçün əvvəlcə profildən (email və ya Google) daxil olun.");navigate("profile");return}booking={venue:id||selectedVenue.id,package:1,date:booking.date||"",time:booking.time||"18:00",guests:booking.guests||80,name:currentUser.name||"",email:currentUser.email||"",phone:"",event:booking.event||"Toy"};bookingStep=1;renderBooking();navigate("booking")}
@@ -992,8 +1012,6 @@ function applyUser(u){
  $("auth-forms").classList.toggle("hidden",!!u);$("signed-in-panel").classList.toggle("hidden",!u);
  if(u){
   $("signed-in-panel").querySelector(".notice").textContent="Hesabınıza daxil olmusunuz: "+u.email;
-  if($("mail-sender-name")&&!$("mail-sender-name").value)$("mail-sender-name").value=u.name||u.fullname||"";
-  if($("mail-sender-email")&&!$("mail-sender-email").value)$("mail-sender-email").value=u.email||"";
  }
  const adminNav=$("admin-nav");if(adminNav)adminNav.classList.toggle("hidden",u?.role!=="admin");
 }
@@ -1030,7 +1048,7 @@ async function loadCatalog(){
    if(!venues.some(x=>x.id===booking.venue))booking.venue=venues[0].id;
   }
   if(p.data?.length){packages=p.data;pkgMult=p.data.map(x=>Number(x.multiplier))}
-  renderVenues();renderDetail();renderBooking();
+  renderVenues();renderDetail(true);renderBooking();
  }catch{toast("Məkan siyahısı serverdən alınmadı, ehtiyat məlumat göstərilir.")}
 }
 
@@ -1054,54 +1072,6 @@ async function loadPublicConfig(){
  }catch(e){console.warn("Public contact config yüklənmədi",e)}
 }
 
-// ===== FOOTER MAIL COMPOSER =====
-function openFooterMailBox(){
- const box=$("footer-mail-box");
- const trig=$("footer-mail-trigger");
- box.classList.remove("hidden");
- trig.setAttribute("aria-expanded","true");
- box.scrollIntoView({behavior:"smooth",block:"nearest"});
- setTimeout(()=>$("mail-sender-name")?.focus(),180);
-}
-
-$("footer-mail-close").onclick=()=>{
- $("footer-mail-box").classList.add("hidden");
- $("footer-mail-trigger").setAttribute("aria-expanded","false");
-};
-
-$("footer-mail-form").onsubmit=async(e)=>{
- e.preventDefault();
- if(!$("footer-mail-form").reportValidity())return;
- const senderName=$("mail-sender-name").value.trim();
- const senderEmail=$("mail-sender-email").value.trim();
- const subject=$("mail-subject").value.trim();
- const message=$("mail-message").value.trim();
- const btn=$("mail-send-btn");
- const statusEl=$("mail-status");
- const oldText=btn.textContent;
- btn.disabled=true;
- btn.textContent="Göndərilir...";
- statusEl.textContent="";
-
- try{
-  await api("POST","/api/contact",{name:senderName,email:senderEmail,subject,message,to:"celebritaevent@gmail.com"});
-  statusEl.textContent="Mesajınız uğurla göndərildi!";
-  toast("Mail mesajınız göndərildi.");
-  $("mail-subject").value="";
-  $("mail-message").value="";
- }catch(err){
-  // Backend-də /api/contact yoxdursa, birbaşa mailto ilə göndərmə pəncərəsini açırıq
-  const bodyText=`Ad: ${senderName}\nEmail: ${senderEmail}\n\n${message}`;
-  const mailtoUrl=`mailto:celebritaevent@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-  window.location.href=mailtoUrl;
-  statusEl.textContent="Poçt tətbiqiniz açıldı (celebritaevent@gmail.com).";
-  toast("Poçt pəncərəsi açıldı.");
- }finally{
-  btn.disabled=false;
-  btn.textContent=oldText;
- }
-};
-
 async function initData(){
  loadLocalRatings();
  await Promise.all([loadCatalog(),checkSession(),loadPublicConfig()]);
@@ -1110,7 +1080,7 @@ async function initData(){
  else if(/[?&]login=failed/.test(location.search)){history.replaceState(null,"",location.pathname+location.hash);toast("Google ilə giriş alınmadı.")}
  await loadAll();
 }
-renderVenues();renderDetail();renderBooking();updatePreview();setAuthMode("login");icon();initData();
+renderVenues();renderDetail(true);renderBooking();updatePreview();setAuthMode("login");icon();initData();
 
 /* Password visibility and payment input formatting */
 function togglePasswordVisibility(inputId,button){
