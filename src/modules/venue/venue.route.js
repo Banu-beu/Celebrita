@@ -7,8 +7,8 @@ const router = express.Router();
 
 router.get("/", c.listVenues);
 router.get("/:id", c.getVenue);
-router.get("/:id/rating", optionalAuth, c.getMyRating);
-router.post("/:id/rating", authMiddleware, c.rateVenue);
+router.get("/:id/ratings", optionalAuth, c.listRatings);
+router.post("/:id/ratings", authMiddleware, c.rateVenue);
 
 router.post("/", authMiddleware, isAdmin, c.createVenue);
 router.put("/:id", authMiddleware, isAdmin, c.updateVenue);
