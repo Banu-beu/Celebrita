@@ -4,7 +4,7 @@ const path = require("path");
 const express = require("express");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
-const { Op, DataTypes } = require("sequelize");
+const { Op } = require("sequelize");
 
 // ---- .env yoxlaması ----
 ["JWT_SECRET", "JWT_REFRESH_SECRET"].forEach((key) => {
@@ -39,10 +39,7 @@ const app = express();
 // Nginx / hosting arxasında işləyirsə .env-ə TRUST_PROXY=true yazın (düzgün IP üçün)
 if (process.env.TRUST_PROXY === "true") app.set("trust proxy", 1);
 
-const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:3000")
-  .split(",")
-  .map((s) => s.trim());
-
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:3000").split(",").map((s) => s.trim());
 app.use(
   cors({
     origin: (origin, cb) => cb(null, !origin || allowedOrigins.includes(origin)),
@@ -50,13 +47,11 @@ app.use(
   })
 );
 app.use(express.json({ limit: "100kb" }));
-
 // Express 5-də body boş gələndə req.body undefined olur, buna görə boş obyekt veririk
 app.use((req, res, next) => {
   if (req.body === undefined) req.body = {};
   next();
 });
-
 app.use(cookieParser());
 app.use(passport.initialize());
 
@@ -68,7 +63,9 @@ app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.get("/api/config/public", (req, res) =>
   res.json({
     instagramUrl: process.env.INSTAGRAM_URL || "",
-    email: process.env.CONTACT_EMAIL || "",
+    facebookUrl: process.env.FACEBOOK_URL || "",
+    phone: process.env.CONTACT_PHONE || "",
+    email: process.env.CONTACT_EMAIL || "celebritaevent@gmail.com",
   })
 );
 
@@ -86,20 +83,19 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
 
-const initDatabaseAndSeed = async () => {
+const start = async () => {
   try {
     await connectDatabase();
-    await sequelize.sync();
-
+    await sequelize.sync(); // olmayan cədvəlləri yaradır
     // Mövcud users cədvəlinə parol sahəsini təhlükəsiz əlavə et
     const userColumns = await sequelize.getQueryInterface().describeTable("users");
     if (!userColumns.passwordHash) {
+      const { DataTypes } = require("sequelize");
       await sequelize.getQueryInterface().addColumn("users", "passwordHash", {
         type: DataTypes.STRING(200),
         allowNull: true,
       });
     }
-
     await seedIfEmpty();
 
     // Vaxtı keçmiş OTP-ləri saatda bir təmizləyirik
@@ -108,16 +104,12 @@ const initDatabaseAndSeed = async () => {
         where: { expiresAt: { [Op.lt]: new Date(Date.now() - 24 * 60 * 60 * 1000) } },
       }).catch(() => {});
     }, 60 * 60 * 1000).unref();
-  } catch (err) {
-    console.error("Başlanğıc baza/seed əməliyyatında xəta:", err);
-  }
-};
 
-const start = () => {
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Celebrita server işləyir: http://localhost:${PORT}`);
-    initDatabaseAndSeed();
-  });
+    app.listen(PORT, () => console.log(`Celebrita server işləyir: http://localhost:${PORT}`));
+  } catch (err) {
+    console.error("Server başlamadı:", err);
+    process.exit(1);
+  }
 };
 
 if (require.main === module) start();

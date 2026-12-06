@@ -35,16 +35,15 @@ const relations = () => {
   Invites.hasMany(Rsvps, { foreignKey: fk("inviteId"), as: "rsvps", onDelete: "CASCADE" });
   Rsvps.belongsTo(Invites, { foreignKey: fk("inviteId"), as: "invite", onDelete: "CASCADE" });
 
-
-  // User -> VenueRating (bir istifadəçi bir məkana bir reytinq verir)
-  Users.hasMany(VenueRatings, { foreignKey: fk("userId"), as: "venueRatings", onDelete: "CASCADE" });
-  VenueRatings.belongsTo(Users, { foreignKey: fk("userId"), as: "user", onDelete: "CASCADE" });
-  Venues.hasMany(VenueRatings, { foreignKey: fk("venueId"), as: "ratings", onDelete: "CASCADE" });
-  VenueRatings.belongsTo(Venues, { foreignKey: fk("venueId"), as: "venue", onDelete: "CASCADE" });
-
   // User -> Seating (oturma planı)
   Users.hasMany(Seatings, { foreignKey: fk("userId"), as: "seatings", onDelete: "CASCADE" });
   Seatings.belongsTo(Users, { foreignKey: fk("userId"), as: "user", onDelete: "CASCADE" });
+
+  // User / Venue -> Reytinq (ulduz)
+  Users.hasMany(VenueRatings, { foreignKey: fk("userId"), as: "ratings", onDelete: "CASCADE" });
+  VenueRatings.belongsTo(Users, { foreignKey: fk("userId"), as: "user", onDelete: "CASCADE" });
+  Venues.hasMany(VenueRatings, { foreignKey: fk("venueId"), as: "ratings", onDelete: "CASCADE" });
+  VenueRatings.belongsTo(Venues, { foreignKey: fk("venueId"), as: "venue", onDelete: "CASCADE" });
 };
 
 module.exports = { relations };

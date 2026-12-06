@@ -1,4 +1,6 @@
 const slugify = require("slugify");
+const { fn, col } = require("sequelize");
+const { VenueRatings, validateRating } = require("./rating.model");
 const { Venues, validateVenue, validateVenueUpdate, toClientVenue } = require("./venue.model");
 const { Bookings } = require("../booking/booking.model");
 const { createMessage, editMessage, deleteMessage } = require("../../utils/infoMessages");
@@ -12,13 +14,67 @@ const listVenues = async (req, res) => {
     where: { isActive: true },
     order: [["sortOrder", "ASC"], ["createdAt", "ASC"]],
   });
-  res.status(200).json({ data: venues.map(toClientVenue) });
+  const stats = await ratingStats();
+  res.status(200).json({ data: venues.map((v) => withRating(toClientVenue(v), stats[v.id])) });
 };
 
 const getVenue = async (req, res) => {
   const venue = await Venues.findOne({ where: { id: req.params.id, isActive: true } });
   if (!venue) return res.status(404).json({ message: "Məkan tapılmadı" });
-  res.status(200).json({ data: toClientVenue(venue) });
+  const stats = await ratingStats(venue.id);
+  res.status(200).json({ data: withRating(toClientVenue(venue), stats[venue.id]) });
+};
+
+// ----- reytinq (ulduz) -----
+// { venueId: { avg, count } } — yalnız ulduz verilmiş məkanlar üçün
+const ratingStats = async (venueId) => {
+  const rows = await VenueRatings.findAll({
+    attributes: ["venueId", [fn("AVG", col("stars")), "avg"], [fn("COUNT", col("id")), "count"]],
+    where: venueId ? { venueId } : undefined,
+    group: ["venueId"],
+    raw: true,
+  });
+  return Object.fromEntries(rows.map((r) => [r.venueId, { avg: Number(r.avg), count: Number(r.count) }]));
+};
+
+// Ulduz verilibsə real orta göstərilir, verilməyibsə məkanın başlanğıc reytinqi qalır
+const withRating = (venue, stat) =>
+  stat ? { ...venue, rating: stat.avg.toFixed(1), ratingCount: stat.count } : { ...venue, ratingCount: 0 };
+
+// GET /api/venues/:id/rating -> { myStars, rating, ratingCount }
+const getMyRating = async (req, res) => {
+  const venue = await Venues.findByPk(req.params.id);
+  if (!venue) return res.status(404).json({ message: "Məkan tapılmadı" });
+  const stat = (await ratingStats(venue.id))[venue.id];
+  const mine = req.user ? await VenueRatings.findOne({ where: { venueId: venue.id, userId: req.user.id } }) : null;
+  res.status(200).json({
+    data: {
+      myStars: mine ? mine.stars : 0,
+      rating: stat ? stat.avg.toFixed(1) : Number(venue.rating).toFixed(1),
+      ratingCount: stat ? stat.count : 0,
+    },
+  });
+};
+
+// POST /api/venues/:id/rating { stars: 1..5 }  (giriş lazımdır)
+const rateVenue = async (req, res) => {
+  const { error, value } = validateRating(req.body);
+  if (error) return res.status(400).json({ message: "Ulduz 1 ilə 5 arasında olmalıdır" });
+
+  const venue = await Venues.findOne({ where: { id: req.params.id, isActive: true } });
+  if (!venue) return res.status(404).json({ message: "Məkan tapılmadı" });
+
+  const where = { venueId: venue.id, userId: req.user.id };
+  const existing = await VenueRatings.findOne({ where });
+  if (existing) await existing.update({ stars: value.stars });
+  else await VenueRatings.create({ ...where, stars: value.stars });
+
+  const stat = (await ratingStats(venue.id))[venue.id];
+  await venue.update({ rating: stat.avg.toFixed(1) });
+  res.status(200).json({
+    message: "Reytinqiniz qeydə alındı",
+    data: { myStars: value.stars, rating: stat.avg.toFixed(1), ratingCount: stat.count },
+  });
 };
 
 // ----- admin -----
@@ -87,4 +143,4 @@ const uploadVenueImages = async (req, res) => {
   res.status(200).json(editMessage("Məkan şəkilləri", toClientVenue(venue)));
 };
 
-module.exports = { listVenues, getVenue, createVenue, updateVenue, deleteVenue, uploadVenueImages };
+module.exports = { listVenues, getVenue, getMyRating, rateVenue, createVenue, updateVenue, deleteVenue, uploadVenueImages };

@@ -2,16 +2,17 @@ const { DataTypes } = require("sequelize");
 const Joi = require("joi");
 const { sequelize } = require("../../config/connection");
 
-const VenueRatings = sequelize.define("venue_ratings", {
-  score: { type: DataTypes.INTEGER, allowNull: false },
-  comment: { type: DataTypes.STRING(500), allowNull: true },
-}, {
-  indexes: [{ unique: true, fields: ["venueId", "userId"] }],
-});
+// Hər istifadəçi hər məkana 1 dəfə ulduz verir (təkrar verəndə yenilənir)
+const VenueRatings = sequelize.define(
+  "venue_ratings",
+  {
+    // userId və venueId relations.js-də əlavə olunur
+    stars: { type: DataTypes.TINYINT, allowNull: false },
+  },
+  { indexes: [{ unique: true, fields: ["userId", "venueId"] }] }
+);
 
-const validateRating = (data) => Joi.object({
-  score: Joi.number().integer().min(1).max(5).required(),
-  comment: Joi.string().trim().max(500).allow("").optional(),
-}).validate(data);
+const validateRating = (data) =>
+  Joi.object({ stars: Joi.number().integer().min(1).max(5).required() }).validate(data);
 
 module.exports = { VenueRatings, validateRating };

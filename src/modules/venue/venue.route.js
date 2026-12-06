@@ -1,15 +1,14 @@
 const express = require("express");
-const { authMiddleware, isAdmin } = require("../../middleware/auth");
+const { authMiddleware, optionalAuth, isAdmin } = require("../../middleware/auth");
 const { upload } = require("../../middleware/uploadFile");
 const c = require("./venue.controller");
-const ratings = require("./rating.controller");
 
 const router = express.Router();
 
 router.get("/", c.listVenues);
-router.get("/:id/ratings", ratings.listRatings);
-router.post("/:id/ratings", authMiddleware, ratings.rateVenue);
 router.get("/:id", c.getVenue);
+router.get("/:id/rating", optionalAuth, c.getMyRating);
+router.post("/:id/rating", authMiddleware, c.rateVenue);
 
 router.post("/", authMiddleware, isAdmin, c.createVenue);
 router.put("/:id", authMiddleware, isAdmin, c.updateVenue);
