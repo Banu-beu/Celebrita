@@ -27,56 +27,70 @@ const getVenue = async (req, res) => {
 };
 
 // ----- reytinq (ulduz + rəy) -----
-// { venueId: { avg, count } } — yalnız qiymət verilmiş məkanlar üçün
 const ratingStats = async (venueId) => {
   try {
     const rows = await VenueRatings.findAll({
-      attributes: ["venueId", [fn("AVG", col("score")), "avg"], [fn("COUNT", col("id")), "count"]],
+      attributes: [
+        "venueId",
+        [fn("AVG", col("score")), "avg"],
+        [fn("COUNT", col("id")), "count"],
+      ],
       where: venueId ? { venueId } : undefined,
       group: ["venueId"],
       raw: true,
     });
-    return Object.fromEntries(rows.map((r) => [r.venueId, { avg: Number(r.avg), count: Number(r.count) }]));
+    return Object.fromEntries(
+      rows.map((r) => [r.venueId, { avg: Number(r.avg || 0), count: Number(r.count || 0) }])
+    );
   } catch (err) {
-    // Reytinq cədvəli problemi məkanların göstərilməsinə mane olmasın
     console.error("Reytinq hesablanmadı:", err.message);
     return {};
   }
 };
 
-// Qiymət verilibsə real orta göstərilir, verilməyibsə məkanın başlanğıc reytinqi qalır
 const withRating = (venue, stat) =>
-  stat ? { ...venue, rating: stat.avg.toFixed(1), ratingCount: stat.count } : { ...venue, ratingCount: 0 };
+  stat
+    ? { ...venue, rating: stat.avg.toFixed(1), ratingCount: stat.count }
+    : { ...venue, ratingCount: 0 };
 
-// GET /api/venues/:id/ratings -> orta, say, son rəylər, (giriş varsa) öz qiymətim
+// GET /api/venues/:id/ratings
 const listRatings = async (req, res) => {
-  const venue = await Venues.findByPk(req.params.id);
+  const venue = await Venues.findOne({ where: { id: req.params.id, isActive: true } });
   if (!venue) return res.status(404).json({ message: "Məkan tapılmadı" });
 
   const stat = (await ratingStats(venue.id))[venue.id];
   const rows = await VenueRatings.findAll({
     where: { venueId: venue.id },
-    include: [{ model: Users, as: "user", attributes: ["fullname"] }],
-    order: [["updatedAt", "DESC"]],
-    limit: 30,
+    include: [{ model: Users, as: "user", attributes: ["id", "fullname"] }],
+    order: [["updatedAt", "DESC"], ["id", "DESC"]],
+    limit: 50,
   });
+
   const mine = req.user ? rows.find((r) => r.userId === req.user.id) || null : null;
+  const averageRating = stat ? stat.avg.toFixed(1) : Number(venue.rating || 0).toFixed(1);
+  const ratingCount = stat ? stat.count : 0;
+
+  const items = rows.map((r) => ({
+    id: r.id,
+    userId: r.userId,
+    score: Number(r.score),
+    comment: r.comment || "",
+    userName: r.user?.fullname || "İstifadəçi",
+    createdAt: r.updatedAt || r.createdAt,
+  }));
+
   res.status(200).json({
     data: {
-      averageRating: stat ? stat.avg.toFixed(1) : Number(venue.rating).toFixed(1),
-      ratingCount: stat ? stat.count : 0,
-      myScore: mine ? mine.score : 0,
-      items: rows.map((r) => ({
-        score: r.score,
-        comment: r.comment || "",
-        userName: r.user?.fullname || "İstifadəçi",
-        createdAt: r.updatedAt,
-      })),
+      averageRating,
+      ratingCount,
+      myScore: mine ? Number(mine.score) : 0,
+      myComment: mine ? mine.comment || "" : "",
+      items,
     },
   });
 };
 
-// POST /api/venues/:id/ratings { score: 1..5, comment? }  (giriş lazımdır)
+// POST /api/venues/:id/ratings
 const rateVenue = async (req, res) => {
   const { error, value } = validateRating(req.body);
   if (error) return res.status(400).json({ message: "Ulduz 1 ilə 5 arasında olmalıdır" });
@@ -85,16 +99,27 @@ const rateVenue = async (req, res) => {
   if (!venue) return res.status(404).json({ message: "Məkan tapılmadı" });
 
   const where = { venueId: venue.id, userId: req.user.id };
-  const data = { score: value.score, comment: value.comment || null };
+  const data = {
+    score: Number(value.score),
+    comment: typeof value.comment === "string" ? value.comment.trim() : "",
+  };
+
   const existing = await VenueRatings.findOne({ where });
   if (existing) await existing.update(data);
   else await VenueRatings.create({ ...where, ...data });
 
-  const stat = (await ratingStats(venue.id))[venue.id];
-  await venue.update({ rating: stat.avg.toFixed(1) });
+  const stat = (await ratingStats(venue.id))[venue.id] || { avg: Number(value.score), count: 1 };
+  const average = stat.avg.toFixed(1);
+  await venue.update({ rating: average });
+
   res.status(200).json({
     message: "Reytinqiniz qeydə alındı",
-    data: { averageRating: stat.avg.toFixed(1), ratingCount: stat.count, myScore: value.score },
+    data: {
+      averageRating: average,
+      ratingCount: stat.count,
+      myScore: Number(value.score),
+      myComment: data.comment,
+    },
   });
 };
 
@@ -103,7 +128,6 @@ const createVenue = async (req, res) => {
   const { error, value } = validateVenue(req.body);
   if (error) return res.status(400).json({ message: error.details[0].message });
 
-  // "Grand Palace Baku" -> "grand-palace-baku" (təkrarlanırsa sonuna rəqəm əlavə olunur)
   const baseId = slugify(value.name, { lower: true, strict: true }) || "venue";
   let id = baseId;
   for (let n = 2; await Venues.findByPk(id); n++) id = `${baseId}-${n}`;
@@ -124,7 +148,6 @@ const updateVenue = async (req, res) => {
   const venue = await Venues.findByPk(req.params.id);
   if (!venue) return res.status(404).json({ message: "Məkan tapılmadı" });
 
-  // Siyahıdan çıxarılan yüklənmiş şəkilləri diskdən də silirik
   if (value.images) {
     const keep = new Set(value.images.map((i) => i.url));
     venue.images.filter((i) => !keep.has(i.url)).forEach((i) => deleteSingleOldImage(i.url));
@@ -138,7 +161,6 @@ const deleteVenue = async (req, res) => {
   const venue = await Venues.findByPk(req.params.id);
   if (!venue) return res.status(404).json({ message: "Məkan tapılmadı" });
 
-  // Rezervasiyası olan məkanı silmirik, yalnız gizlədirik
   const used = await Bookings.count({ where: { venueId: venue.id } });
   if (used > 0) {
     await venue.update({ isActive: false });
@@ -150,7 +172,7 @@ const deleteVenue = async (req, res) => {
   res.status(200).json(deleteMessage("Məkan"));
 };
 
-// POST /api/venues/:id/images  (form-data, sahə adı: images)
+// POST /api/venues/:id/images
 const uploadVenueImages = async (req, res) => {
   const venue = await Venues.findByPk(req.params.id);
   if (!venue) {
@@ -164,4 +186,13 @@ const uploadVenueImages = async (req, res) => {
   res.status(200).json(editMessage("Məkan şəkilləri", toClientVenue(venue)));
 };
 
-module.exports = { listVenues, getVenue, listRatings, rateVenue, createVenue, updateVenue, deleteVenue, uploadVenueImages };
+module.exports = {
+  listVenues,
+  getVenue,
+  listRatings,
+  rateVenue,
+  createVenue,
+  updateVenue,
+  deleteVenue,
+  uploadVenueImages,
+};
